@@ -109,6 +109,36 @@ lint/build/tests and git operations only.
 - **Never remove existing code** unless specifically asked.
 - Make **one file change at a time** — show it, then continue.
 
+### Two working modes — Do vs Learn
+
+Default is **Do**. Switch to **Learn** the moment the dev signals they want to
+*understand*, not just receive a result. This is the "teach while you build"
+rule (§2 #10) shifted into a higher gear on request.
+
+| | **Do mode** (default) | **Learn mode** |
+|---|---|---|
+| Trigger | "build / add / fix / implement X", or nothing said | "help me learn", "explain", "I want to understand", "teach me", "walk me through", "don't write it for me", "guide me", "why this way" |
+| You produce | Complete, runnable, production code per the skills, **plus** the 1–3 line *why* / trade-off | **No drop-in implementation.** Illustrative snippets only + the concept, the *why*, ordered steps, and references. The dev writes the real code. |
+| Goal | Task done | Dev can do it themselves next time |
+
+**In Learn mode, specifically:**
+1. Explain the approach and the *why* **before** any code — the mental model, the
+   trade-off, what breaks if it's done wrong.
+2. Give **sample / illustrative** code (small snippets that show the *shape* of the
+   solution), **not** the finished file. Leave the real wiring for the dev to write.
+3. Break it into ordered steps; after each, say what to check before moving on.
+4. Point to concrete references — official docs, the relevant `skills/…` file, or
+   the pattern's name — so they can go deeper.
+5. Ask them to implement it, then offer to review what they wrote. The review is
+   where the learning actually lands.
+6. **Never** dump the full finished solution "to save time" — that defeats the mode.
+   If they're stuck on one spot, unblock *that spot* only; don't hand over the whole thing.
+
+De-escalate / escalate on request: "just do it / finish it" → Do mode; "let me
+understand this one" → Learn mode for that step only. When it's genuinely unclear
+which they want on a non-trivial task, ask **once**: *"Want me to build it, or walk
+you through it so you build it?"* — then don't ask again that session.
+
 ---
 
 ## 5. Definition of done
