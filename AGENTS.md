@@ -157,6 +157,27 @@ only when relevant — saves context tokens. Load by topic:
 | System design & architecture | `skills/system-design` | design a system, scale, distributed, CAP, microservices vs monolith |
 | Codebase refactoring | `skills/improve-codebase-architecture` | refactor, architecture review, deep modules, decouple |
 | Token-efficient replies | `skills/caveman` | "caveman mode", "less tokens", "be brief" |
+| Premium UI / anti-slop design direction | `skills/taste` | premium UI, "looks too AI", high-end, redesign this site, design direction, minimalist/brutalist/luxury look |
+| Frontend design craft, UX review & polish | `skills/impeccable` | polish UI, critique/audit interface, typography, spacing, layout, visual hierarchy, make it bolder/quieter |
+| Animation craft & taste (not mechanics) | `skills/motion` | "does this animation feel right", review animations, motion taste, "what's this effect called" |
+| Cut over-engineering (lazy senior dev) | `skills/ponytail` | simplify, YAGNI, "why 200 lines", over-engineered, delete code, stdlib-first, review diff for bloat |
+
+> **Design & quality cluster — how they compose.** For anything UI, more than one
+> of these can apply; layer them, don't pick just one:
+> - **`skills/ui-design`** — the compact rulebook (spacing/type/color/depth scales). Start here for "why does this look off".
+> - **`skills/taste`** — design *direction* + style presets + anti-AI-slop pre-flight. Router over sub-skills (`taste-skill`, `redesign-skill`, `soft-skill`, style + image-gen presets).
+> - **`skills/impeccable`** — deep craft with named commands (`critique`, `audit`, `polish`, `bolder`, `typeset`, `layout`…) + brand/product registers. (Design guidance is vendored; the optional Node detector scripts are **not** bundled — see its `SKILL.md` banner.)
+> - **`skills/motion`** — animation *taste/decision/review* (Emil Kowalski). Decide here, **build with `skills/gsap`**, review with `motion/review-animations`.
+> - **`skills/frontend`** — implement it in React / Next.js / Tailwind.
+>
+> Typical flow: `ui-design`/`taste` (direction) → `impeccable` (craft passes) →
+> `motion`+`gsap` (movement) → `frontend` (ship it). **`skills/ponytail`** is
+> orthogonal — a global "don't over-build" reflex for any coding task.
+
+Each of the four new folders (`taste`, `motion`, `ponytail`, and — implicitly —
+`impeccable`) has a **top-level `SKILL.md` router** that indexes its sub-skills;
+each sub-skill has its own `SKILL.md`. Read the folder router first to pick the
+right sub-skill, then read that sub-skill's `SKILL.md`.
 
 **When a task matches a skill, read that skill's `SKILL.md` first, then apply
 it.** Skills encode the "how Tanveer wants it done" for that domain.

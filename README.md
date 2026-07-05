@@ -28,8 +28,26 @@ Cursor, Codex, Gemini CLI — and any other coding agent.
     ├── mediasoup-webrtc/            ← WebRTC SFU, MediaSoup, transports, producers
     ├── system-design/               ← Architecture, distributed systems, scale
     ├── improve-codebase-architecture/ ← Refactoring, deep modules, testability
-    └── caveman/                     ← Token-efficient ultra-brief mode
+    ├── caveman/                     ← Token-efficient ultra-brief mode
+    │
+    │   # Design & quality cluster (folders with sub-skill routers)
+    ├── taste/                       ← Premium/anti-slop UI direction + style & image-gen presets
+    │     ├── taste-skill/ redesign-skill/ soft-skill/          (core)
+    │     ├── minimalist-skill/ brutalist-skill/                (style presets)
+    │     ├── imagegen-frontend-web|mobile/ brandkit/ image-to-code-skill/
+    │     └── stitch-skill/ gpt-tasteskill/ output-skill/ taste-skill-v1/
+    ├── impeccable/                  ← Deep UI craft: critique/audit/polish/typeset + reference/
+    ├── motion/                      ← Animation taste & review (Emil Kowalski); pairs with gsap/
+    │     └── emil-design-eng/ review-animations/ animation-vocabulary/
+    └── ponytail/                    ← Cut over-engineering (lazy senior dev); YAGNI, stdlib-first
+          └── ponytail-review|audit|debt|gain|help/            (one-shot commands)
 ```
+
+> The four folders above bundle multiple sub-skills. Each folder has a top-level
+> `SKILL.md` **router** that indexes its sub-skills, and every sub-skill has its
+> own `SKILL.md`. Agents read `AGENTS.md` → folder router → the specific sub-skill.
+> `impeccable` ships as design guidance only — its optional ~1.7 MB Node detector
+> runtime is not vendored (see the banner in `skills/impeccable/SKILL.md`).
 
 ## How to Use
 
@@ -74,6 +92,10 @@ matches your request to a skill description. You can also trigger manually:
 /git-operations  ← git help
 /mediasoup-webrtc ← WebRTC help
 /go-backend      ← Go patterns
+/taste           ← premium UI direction (then pick a sub-skill)
+/impeccable      ← deep UI craft (critique/audit/polish/typeset/…)
+/motion          ← animation taste & review
+/ponytail        ← lazy-senior-dev mode; cut over-engineering
 ```
 
 ## Sources
@@ -85,3 +107,7 @@ Skills built from:
 - alirezarezvani/claude-skills (api-design-reviewer)
 - garrytan skills (staff engineer code review patterns)
 - VoltAgent/awesome-agent-skills (fullstack, Next.js patterns)
+- DietrichGebert/ponytail — `ponytail` (lazy-senior-dev / anti-over-engineering) — MIT
+- emilkowalski/skills — `motion` (Emil Kowalski's animation craft, review, vocabulary)
+- pbakaus/impeccable — `impeccable` (frontend design craft; guidance vendored, scripts not) — Apache-2.0
+- Leonxlnx/taste-skill — `taste` (premium/anti-slop UI direction + style & image-gen presets) — MIT

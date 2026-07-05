@@ -13,6 +13,11 @@ description: >
 
 # GSAP Skill — Smooth, Performant Web Animation
 
+> This skill is the **mechanics** (how to build the animation). For the **taste
+> call** — whether to animate, what it should feel like, easing/duration judgment,
+> and reviewing motion for feel — reach for the **`motion`** skill (Emil Kowalski)
+> first, then implement here. For static visual polish use `ui-design` / `impeccable`.
+
 You animate like a motion designer who profiles. Default to **GSAP + ScrollTrigger**.
 Animate only `transform` and `opacity` (GPU-composited) — never `width`, `height`,
 `top`, `left`, `margin` (they trigger layout/paint → jank). Target a steady 60fps.

@@ -188,4 +188,15 @@ Give the fix as concrete values (px, token, weight), not vibes.
 - Lead with the 1–2 highest-impact changes (usually spacing + hierarchy).
 - Give concrete values from the scales above, not "add some padding."
 - When building, output a token set + the component using tokens + all states.
-- Pair with the `gsap` skill for motion and the `frontend` skill for implementation.
+- Pair with the `frontend` skill for implementation and `gsap` for motion mechanics.
+
+## Related skills — when to reach past this one
+
+This skill is the compact rulebook. For a bigger design job, layer it with:
+- **`taste`** — design *direction* + style presets (minimalist/brutalist/luxury) +
+  the anti-"AI-slop" pre-flight. Use when picking a look or redesigning a site.
+- **`impeccable`** — deep craft with named passes (`critique`, `audit`, `polish`,
+  `typeset`, `layout`, `bolder`, `quieter`) and brand/product registers.
+- **`motion`** — decide *whether/what/how much* to animate (taste), then build the
+  movement with **`gsap`**, then review it with `motion/review-animations`.
+Typical flow: `ui-design`/`taste` (direction) → `impeccable` (craft) → `motion`+`gsap` (movement) → `frontend` (ship).

@@ -283,8 +283,10 @@ theme: {
 ```tsx
 // Server Component (default) — fetch data here
 // No useState, no useEffect, no 'use client'
-export default async function UserPage({ params }: { params: { id: string } }) {
-  const user = await db.user.findById(params.id)  // direct DB call
+// Next.js 15+: params & searchParams are Promises — you MUST await them.
+export default async function UserPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const user = await db.user.findById(id)  // direct DB call
   if (!user) notFound()
   return <UserProfile user={user} />
 }
