@@ -175,7 +175,7 @@ only when relevant — saves context tokens. Load by topic:
 |---|---|---|
 | React / Next.js / Tailwind frontend | `skills/frontend` | component, Next.js page, App Router, re-render, form |
 | Visual quality, design system, layout | `skills/ui-design` | "make it look good", design system, spacing, polish |
-| GSAP / ScrollTrigger animation | `skills/gsap` | animate, scroll animation, parallax, timeline, stagger |
+| GSAP / ScrollTrigger animation | `skills/gsap` | animate, scroll animation, parallax, timeline, stagger, useGSAP, ScrollTrigger, SplitText |
 | Go services, concurrency, scalability | `skills/go-backend` | Go handler, chi route, sqlc, JWT, rate limit, goroutine |
 | REST/GraphQL API contracts | `skills/api-design` | design endpoint, status code, versioning, pagination, error format |
 | Code review (staff engineer level) | `skills/code-review` | review my code, check this, any issues, audit this |
@@ -204,8 +204,8 @@ only when relevant — saves context tokens. Load by topic:
 > `motion`+`gsap` (movement) → `frontend` (ship it). **`skills/ponytail`** is
 > orthogonal — a global "don't over-build" reflex for any coding task.
 
-Each of the four new folders (`taste`, `motion`, `ponytail`, and — implicitly —
-`impeccable`) has a **top-level `SKILL.md` router** that indexes its sub-skills;
+Router folders (`gsap`, `taste`, `motion`, `ponytail`, and — implicitly —
+`impeccable`) each have a **top-level `SKILL.md` router** that indexes sub-skills;
 each sub-skill has its own `SKILL.md`. Read the folder router first to pick the
 right sub-skill, then read that sub-skill's `SKILL.md`.
 
