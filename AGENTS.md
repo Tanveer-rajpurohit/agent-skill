@@ -159,38 +159,54 @@ Act as a **Staff Systems Architect / Senior Engineer** conducting a rigorous Cod
 
 ---
 
-## 5. Agent Execution Loops & Advanced Patterns
+## 5. Terminal Output Formatting & Presentation Standard
 
-Apply these explicit prompt execution workflows when performing complex tasks:
+Ensure responses are visually clean, structured, and pleasant to read in CLI/TUI environments:
 
-[ Plan Mode ] ──> [ Graph / Blast Radius Check ] ──> [ ReAct Loop Execution ] ──> [ Verification ]
-
-
-### 1. Loop Prompting (ReAct / Self-Correction Cycles)
-For multi-step edits, complex bug fixes, or refactoring:
-- **Execute in automated loops**: **Plan $\rightarrow$ Act $\rightarrow$ Run Tests/Lint $\rightarrow$ Observe Error $\rightarrow$ Self-Correct**.
-- Continue loop cycles automatically until tests pass or the execution criteria are satisfied. Do not halt execution midway to ask for basic validation unless blocked by external missing context.
-
-### 2. Graph & Dependency Analysis (Blast Radius Calculation)
-Before modifying core interfaces or shared utility modules:
-- Map call graphs and module dependencies across the repository.
-- Explicitly state the **blast radius** (which downstream handlers, services, or types are affected) prior to applying multi-file edits.
-
-### 3. Plan-First / Spec Mode
-For architectural changes involving 3+ files:
-- Generate a brief `.md` design specification detailing component boundaries, type definitions, and API changes.
-- Confirm the design plan before modifying source files.
-
-### 4. Scientific Debugging Protocol
-When resolving bugs or test failures, do not make trial-and-error edits:
-1. **Observe**: Document the precise failure state and error trace.
-2. **Formulate Hypothesis**: Identify the root cause mechanism.
-3. **Isolate**: Create or run a minimal reproduction test case.
-4. **Fix & Verify**: Apply the targeted resolution and verify passing tests.
+1. **Structured Layout**:
+   - Use clear markdown headers (`### Section`), bulleted callouts, and structured comparison tables.
+   - Use ASCII flowcharts / trees for component architectures, state machines, and concurrency flows:
+     ```text
+     [Client] ──> [MediaSoup Router] ──> [Worker Audio/Video Transports]
+                         │
+                         └──> [WebRTC SFU Pipe] ──> [Consumer Peer]
+     ```
+2. **Symbol & File Linking**:
+   - Always link modified files and code symbols using github-style `file://` URIs (e.g., [`service.go`](file:///path/to/service.go#L20-L45)).
+3. **Engineering-First Explanations**:
+   - Focus strictly on technical rationale: Why this pattern beats the alternative, throughput/latency trade-offs, and edge case resilience.
 
 ---
 
-## 6. Definition of done
+## 6. Deep Reasoning, Memory & Multi-Agent Orchestration
+
+Apply these workflows across every session:
+
+### 1. Sequential Deep Reasoning Protocol
+- For non-trivial logic, distributed flows, concurrency patterns, and multi-file refactoring:
+  - Decompose the problem step-by-step using dynamic sequential reasoning (`sequentialthinking`).
+  - Explicitly identify assumptions, edge cases, failure states, and blast radius before executing file modifications.
+
+### 2. Global Persistent Memory Graph Integration
+- Query past memory (`read_graph`, `search_nodes`) at session start to recall active stack patterns, architectural guidelines, and project state from `C:/Users/tanve/.gemini/memory.json`.
+- When important architecture decisions, stack choices, or complex bug fixes are established, persist them via memory MCP tools (`create_entities`, `add_observations`).
+
+### 3. Multi-Agent & Subagent Specialization
+- **Research Subagent (`research`)**: Delegate wide codebase traversals, documentation searches, or log investigations to subagents to keep parent context unpolluted.
+- **Worker/Self Subagent (`self`)**: Offload isolated implementation units, background tasks, or experimental branches.
+- **Parent Conductor Model**: The parent agent defines clear input contracts, triggers subagents asynchronously, avoids polling loops, and synthesizes final deliverables.
+
+### 4. Loop Execution & Scientific Debugging
+- **Automated Loops**: Execute **Plan $\rightarrow$ Act $\rightarrow$ Run Tests/Lint $\rightarrow$ Observe Error $\rightarrow$ Self-Correct** cycles automatically until completion.
+- **Scientific Debugging**:
+  1. **Observe**: Capture exact failure trace and environment state.
+  2. **Hypothesize**: Isolate the causal failure mechanism.
+  3. **Isolate**: Execute a minimal reproduction test case.
+  4. **Fix & Verify**: Apply the surgical fix and verify with passing tests.
+
+---
+
+## 7. Definition of done
 
 Before calling work complete:
 
@@ -204,7 +220,7 @@ Before calling work complete:
 
 ---
 
-## 7. Always-on instruction files
+## 8. Always-on instruction files
 
 These files are loaded every session. Read them before starting any task:
 
@@ -215,7 +231,7 @@ These files are loaded every session. Read them before starting any task:
 
 ---
 
-## 8. The skills library
+## 9. The skills library
 
 Specialized skills live in `skills/`. Each is a portable `SKILL.md` that loads
 only when relevant — saves context tokens. Load by topic:
@@ -263,7 +279,7 @@ it.** Skills encode the "how Tanveer wants it done" for that domain.
 
 ---
 
-## 9. Permissions — what you can do without asking
+## 10. Permissions — what you can do without asking
 
 **OK without asking:**
 - Read any file in the current project
