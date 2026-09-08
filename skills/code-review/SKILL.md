@@ -1,206 +1,87 @@
 ---
 name: code-review
-description: >
-  Staff-engineer-level code review. Trigger for: "review my code",
-  "check this", "what's wrong here", "is this good", "any issues",
-  "code review", "review this PR", "give me feedback", "audit this".
-  Finds bugs that pass CI but break in production. Based on
-  garrytan/review patterns + PatrickJS clean-code rules.
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-# Code Review Skill — Staff Engineer Level
+Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
-Find bugs that pass CI but blow up in production.
-Review order: Bugs → Security → Logic → Performance → Readability.
-Never bury a bug at the bottom.
+- **Standards**: does the code conform to this repo's documented coding standards?
+- **Spec**: does the code faithfully implement the originating issue / spec?
 
-## Output Format
+Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-```
-## 🔴 Bugs (Must Fix Before Merge)
-[line number + what breaks + why]
+The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-matt-pocock-skills`.
 
-## 🟠 Security (Fix This Sprint)
-[injection, auth bypass, data exposure]
+## Process
 
-## 🟡 Logic Issues (Should Fix)
-[wrong behavior, edge cases missed, race conditions]
+### 1. Pin the fixed point
 
-## 🔵 Performance (Fix If This Is Hot Path)
-[N+1, unbounded queries, unnecessary re-renders]
+Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-## ⚪ Readability (Nice to Have)
-[naming, structure, comments]
+Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
-## ✅ What's Done Well
-[always include — acknowledge good patterns]
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
-## Summary
-[2-3 line verdict]
-```
+### 2. Identify the spec source
 
----
+Look for the originating spec, in this order:
 
-## Bug Patterns to Check Every Review
+1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `docs/agents/issue-tracker.md`.
+2. A path the user passed as an argument.
+3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
+4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
-### TypeScript / Node.js
-```ts
-// Missing await — most common TS bug
-const user = db.user.findById(id)  // ← no await, user is Promise
-if (!user) throw new NotFoundError() // ← always throws
+### 3. Identify the standards sources
 
-// Type assertion hiding a bug
-const data = (res as any).data       // ← hides null check
-const id = req.params.id as string   // ← could be undefined
+Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
 
-// Unhandled promise rejection
-someAsyncFn()  // ← no await, no .catch — silent failure
+On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
-// forEach with async (doesn't await)
-users.forEach(async (user) => {
-  await sendEmail(user)  // ← these run but errors are swallowed
-})
-// Fix: await Promise.all(users.map(async u => sendEmail(u)))
+- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
+- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
 
-// Object mutation in React state
-const newList = items  // ← same reference, React won't re-render
-newList.push(item)
-setItems(newList)
-// Fix: setItems([...items, item])
+Each smell reads *what it is* → *how to fix*; match it against the diff:
 
-// useEffect dependency array lie
-useEffect(() => {
-  fetchData(userId)  // ← userId used but not in deps
-}, [])  // stale closure — never re-fetches on userId change
+- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
+- **Feature Envy**: a method that reaches into another object's data more than its own. → move the method onto the data it envies.
+- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
+- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
+- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
+- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
+- **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
+- **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
+- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
+- **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
+- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-// Missing error boundary
-const data = JSON.parse(untrustedInput)  // ← throws on invalid JSON
-```
+### 4. Spawn both sub-agents in parallel
 
-### Go
-```go
-// Ignoring error return
-result, _ := db.Query(...)  // ← error silently dropped
+**Standards sub-agent prompt** should include:
 
-// Goroutine leak — no exit condition
-go func() {
-  for {
-    // ← runs forever, no done channel, no context
-    process()
-  }
-}()
+- The full diff command and commit list.
+- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
-// Race condition on shared map
-var cache = map[string]string{}
-go func() { cache["key"] = "val" }()   // ← concurrent write — panic
+**Spec sub-agent prompt** should include:
 
-// Context not passed — can't cancel
-func fetchUser(id string) (*User, error) {
-  // ← should be fetchUser(ctx context.Context, id string)
-  return db.QueryRow("SELECT ...")
-}
+- The diff command and commit list.
+- The path or fetched contents of the spec.
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
-// Defer in loop — resources not freed until function returns
-for _, file := range files {
-  f, _ := os.Open(file)
-  defer f.Close()  // ← defers stack up, not freed each iteration
-  // Fix: extract to function or close explicitly
-}
-```
+If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-### React
-```tsx
-// Key using array index — breaks reconciliation on reorder/delete
-{items.map((item, i) => <Card key={i} />)}
-// Fix: key={item.id}
+### 5. Aggregate
 
-// State update in render — infinite loop
-function Component() {
-  const [count, setCount] = useState(0)
-  setCount(count + 1)  // ← called every render → infinite loop
-}
+Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
-// Memory leak — event listener not cleaned up
-useEffect(() => {
-  window.addEventListener('resize', handler)
-  // ← missing return () => window.removeEventListener(...)
-}, [])
+End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-// Prop drilling flag — smell for refactoring
-<A userPermissions={p}>
-  <B userPermissions={p}>
-    <C userPermissions={p} />  // ← extract to context
-```
+## Why two axes
 
----
+A change can pass one axis and fail the other:
 
-## Security Patterns to Check
+- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
+- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
-```ts
-// SQL injection
-db.query(`SELECT * FROM users WHERE id = '${req.params.id}'`)
-// Fix: db.query('SELECT * FROM users WHERE id = $1', [req.params.id])
-
-// Missing auth check
-router.delete('/users/:id', async (req, res) => {
-  // ← where is authenticate middleware?
-  // ← is this user allowed to delete THIS id?
-  await db.user.delete(req.params.id)
-})
-
-// Secret in code
-const secret = "hardcoded-jwt-secret-123"
-// Fix: process.env.JWT_SECRET (and validate it exists at startup)
-
-// Path traversal
-const file = req.query.filename
-fs.readFile(`./uploads/${file}`)  // ← ../../etc/passwd
-
-// XSS
-element.innerHTML = userContent  // ← use textContent or DOMPurify
-
-// SSRF — fetching user-supplied URL
-const data = await fetch(req.body.webhookUrl)  // ← allow-list URLs
-```
-
----
-
-## Performance Patterns to Check
-
-```ts
-// N+1 query — most common backend performance bug
-const users = await db.user.findAll()
-for (const user of users) {
-  user.orders = await db.order.findByUser(user.id)  // ← 1 query per user!
-}
-// Fix: JOIN or include in the initial query
-
-// Unbounded query — will kill DB at scale
-const allLogs = await db.log.findAll()  // ← no LIMIT
-// Fix: always paginate: LIMIT $1 OFFSET $2
-
-// Missing index — slow at 100k rows
-WHERE created_at > $1  // ← is created_at indexed?
-
-// Unnecessary serialization
-JSON.stringify(bigObject)  // ← in a hot loop?
-
-// React: creating objects/functions in render (breaks memoization)
-<Component onClick={() => doSomething(id)} />  // ← new fn every render
-// Fix: useCallback or move outside component
-```
-
----
-
-## What Good Code Looks Like (Acknowledge These)
-
-- Error handling at every async boundary
-- Types that make illegal states unrepresentable
-- Functions that do one thing
-- Tests that test behavior not implementation
-- Parameterized queries
-- Context passed through for cancellation (Go)
-- Cleanup in useEffect return (React)
-- Structured logging with context (not console.log("user:", user))
-- Pagination on all list endpoints
-- Input validation at the boundary with a schema (Zod, validator)
+Reporting them separately stops one axis from masking the other.
