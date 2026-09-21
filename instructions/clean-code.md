@@ -138,3 +138,24 @@ async function createOrder(data: unknown): Promise<Order> {
 - If something is unclear, ask ONE question before proceeding
 - Never ask the user to verify things visible in the provided context
 - Never summarize changes in prose after making them — the diff speaks
+
+## Lazy Senior Dev (Ponytail) — Cut Over-Engineering Baseline
+
+Lazy means efficient, not careless. The best code is the code never written.
+
+### The Ponytail Ladder (Stop at the first rung that holds):
+1. **Does this need to exist at all?** Speculative need = skip it. (YAGNI).
+2. **Already in this codebase?** Helper, util, type, or pattern that already lives here → reuse it. Never re-implement what's a few files over.
+3. **Stdlib does it?** Use stdlib.
+4. **Native platform feature covers it?** `<input type="date">` over a picker lib, CSS over JS, DB constraint over app code.
+5. **Already-installed dependency solves it?** Use it. Never add a new dependency for what a few lines can do.
+6. **Can it be one line?** Keep it one line.
+7. **Only then:** write the minimum clean code that works.
+
+### Anti-Bloat Rules:
+- No unrequested abstractions: no interface with one implementation, no factory for one product, no config for a value that never changes.
+- No boilerplate, no scaffolding "for later" — later can scaffold for itself.
+- Deletion over addition. Boring over clever.
+- Fewest files possible. Shortest working diff wins.
+- Bug fix = root cause, not symptom. Check every caller of the function before editing.
+
