@@ -1,0 +1,23 @@
+# Sources
+
+- The Book of Shaders: https://thebookofshaders.com
+- Inigo Quilez, 2D SDFs: https://iquilezles.org/articles/distfunctions2d/
+- Inigo Quilez, 3D SDFs: https://iquilezles.org/articles/distfunctions/
+- Inigo Quilez, palettes: https://iquilezles.org/articles/palettes/
+- Inigo Quilez, value noise derivatives / fbm / warp: https://iquilezles.org/articles/morenoise/ , https://iquilezles.org/articles/fbm/ , https://iquilezles.org/articles/warp/
+- three.js ShaderMaterial: https://threejs.org/docs/#api/en/materials/ShaderMaterial
+- three.js WebGPURenderer: https://threejs.org/docs/#api/en/renderers/webgpu/WebGPURenderer
+- three.js TSL wiki: https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language
+- three.js postprocessing: https://threejs.org/docs/#manual/en/introduction/How-to-use-post-processing
+- React Three Fiber: https://r3f.docs.pmnd.rs
+- drei: https://drei.docs.pmnd.rs
+- pmndrs postprocessing: https://github.com/pmndrs/postprocessing
+- react-postprocessing: https://react-postprocessing.docs.pmnd.rs
+- shaders npm package: https://www.npmjs.com/package/shaders
+- Codrops links below return 403 to automated checks (unverified, likely bot block)
+- Codrops shader tag: https://tympanus.net/codrops/tag/shaders/
+- Codrops WebGL tag (ASCII, halftone, dithering, gradient mesh, image distortion): https://tympanus.net/codrops/tag/webgl/
+- MDN prefers-reduced-motion: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- MDN KHR_parallel_shader_compile: https://developer.mozilla.org/en-US/docs/Web/API/KHR_parallel_shader_compile
+- WCAG 2.3.1 three flashes: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold
+- Owner local: D:\coding\Web.Dev\learn\shaders\comic (PLAN.md, docs/phases, reference/src), D:\coding\claude\src (components, world, estate)

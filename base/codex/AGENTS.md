@@ -169,6 +169,8 @@ for one as a deliberate creative choice. They make a product look generated.
 Rules 13 and 14 also apply to any prose written for other people: READMEs,
 landing copy, commit messages, PR descriptions.
 
+Also reject: pill tags (`rounded-full`) outside CTAs, white/black section checkerboards, lifeless static layouts, and unstyled browser chrome (`::selection`, scrollbars, native `<select>`).
+
 ### The frontend rule: always load the `frontend` skill for UI work
 
 Before writing, changing, reviewing, or planning anything a user will see,
@@ -208,6 +210,22 @@ more than one when the task spans areas (for example `go-backend` + `testing`).
 
 | Area | Skill | Use it when |
 |---|---|---|
+| Design direction | `design-direction` | Before a new UI or brand, or when `DESIGN.md` is missing: brief, ideas, type, colour, tokens; run before `frontend` |
+| Motion | `motion` | Timing, transitions, micro-interactions, scroll feel, motion audits; pairs with `gsap` |
+| Shaders and WebGL | `shaders` | GLSL/WGSL, three.js, R3F, image and trail effects, with static fallbacks |
+| 3D and mockups | `blender-3d` | Blender/`bpy` scenes, packaging renders, HDRIs, glTF/GLB export |
+| Postgres | `postgres-best-practices` | Schema, migrations, indexes, `EXPLAIN`, pooling, RLS, `pgvector` |
+| Product engineering | `product-engineering` | MVP and feature specs, vertical slices, API contracts, telemetry, launches |
+| Product management | `product-management` | Discovery, PRDs, brainstorming, research synthesis, roadmaps, sprints |
+| Market research | `market-research` | Market sizing, sector overviews, competitor landscapes, peer comps |
+| Marketing | `marketing` | Brand voice, launch copy, campaigns, email flows, SEO audits |
+| Productivity | `productivity` | `TASKS.md`, workspace memory, daily and weekly check-ins |
+| Engineering ops | `engineering-ops` | Incidents, deploy checklists, tech debt, standups, runbooks |
+| Debugging | `systematic-debugging` | Any bug, failing test or unexpected behaviour, before proposing fixes |
+| Security audit | `security-checklist` | OWASP, authz, secrets, injection, AI safety |
+| Verification | `verification-loop` | Before done or a PR: build, types, lint, tests, secret sweep |
+| Context management | `strategic-compact` | Long session or phase change: compact and handoff |
+| Learning capture | `continuous-learning` | Save a reusable fix, on confirmation |
 | All frontend work | `frontend` | Any UI task. One router with five modes: **BUILD** (components, pages, design systems), **LANDING** (landing and marketing pages: intake, structure, conversion copy, visual system), **REVIEW** (slop, a11y, UX, motion audit with `file:line` findings), **FIX** (bugs, de-slop, redesign, polish), **SYSTEM** (design tokens, theme, text styles, dark mode in code or Figma; Figma to code). See "The frontend rule" in section 4 |
 | GSAP animation | `gsap` | Tweens, timelines, ScrollTrigger, parallax, pinning, stagger, `useGSAP`, SplitText, Flip, animation performance |
 | Go services | `go-backend` | chi handlers, sqlc and pgx, JWT auth, rate limiting, asynq, WebSocket hubs, gRPC, goroutines and channels, graceful shutdown |
@@ -223,8 +241,6 @@ more than one when the task spans areas (for example `go-backend` + `testing`).
 | shadcn/ui | `shadcn` | Any project with `components.json`: adding, searching, fixing, theming shadcn components, presets, registries |
 | Physical explainer figures | `anatomy` | An idea explained as a working machine: isometric SVG with moving parts, live readout, optional WebGL shaders (fire, water, light), A4 PDF export |
 | Pointer-reactive line figures | `hairline-create`, `hairline-adopt` | Isometric line figures that react to the cursor; `adopt` turns an existing SVG icon or logo into one |
-| Video in HTML | `hyperframes` (start here), `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | Motion graphics videos rendered from HTML: launch films, explainers, kinetic type, captions, charts; ~450 ready blocks in the registry; rebuild a reference video; copy a proven style |
-| Video in React | `remotion-best-practices` (router), `remotion-create`, `remotion-markup`, `remotion-captions`, `remotion-render`, and the other `remotion-*` | Programmatic video in React with Remotion: compositions, captions, maps, rendering, Remotion SaaS apps |
 
 Notes:
 
@@ -233,15 +249,16 @@ Notes:
   redesign), `ui-design/`, `web-design-guidelines/` (Vercel),
   `landing-page/` and `design-system/` (Elaya), and `fix-patterns.md`. Its SKILL.md
   says which to load per mode and resolves conflicts between them; the slop
-  rules here always win. `gsap`, `remotion-best-practices`, and `hyperframes`
-  are routers too. Load the router, then only the sub-guide the task needs.
+  rules here always win. `gsap` is a router too. Load the router, then only the sub-guide the task needs.
 - For bug-hunting on a diff, Codex's built-in `/review` is the
   correctness review. `spec-review` is my standards-and-spec review. They do
   different jobs and can both run.
 - Astryx and the skills from skills.sh suggest `npm` in their examples. The
   project's package manager still wins: use `pnpm add` / `pnpm dlx` in my repos.
-- Remotion needs a paid company licence for companies with 4+ people. Check
-  `remotion-license` before using it in client or company work.
+
+Pipeline for a new product: `market-research` -> `product-management` -> `product-engineering` ->
+`design-direction` -> `motion`/`gsap`/`frontend` -> `verification-loop`. For UI, read `design-direction`
+first when `DESIGN.md` is missing.
 
 ### Picking the right tool for the job
 
@@ -265,10 +282,6 @@ What are we making?
 │
 ├─ "How does X work" figure for docs or blog ─> anatomy (physical machine)
 │                                                 or hairline (light line art)
-│
-├─ Motion graphics video / product film ──────> hyperframes (HTML to video)
-│                                                 or remotion (React to video)
-│                                                 + a prompt from Prompt Motion
 │
 ├─ Fixing or auditing existing UI ────────────> frontend REVIEW, then FIX
 │
@@ -312,8 +325,6 @@ browse it myself. None of them replaces the skills above; they feed them.
   - Feed filters: Product UI, Phone, Charts, Diagrams, Kinetic type, Shapes,
     Particles, Characters, Photos, Music, Code
   - Tested templates: `/templates` · Rewrite a prompt for my project: `/customize`
-  - When I want a video, find the closest entry, adapt its prompt to the
-    brief, then build it with `hyperframes` or `remotion`.
 
 **Backgrounds and gradients**
 - **Feral UI Gradient Builder**: https://feralui.dev/gradients

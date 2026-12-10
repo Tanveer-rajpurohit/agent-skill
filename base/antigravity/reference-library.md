@@ -32,8 +32,6 @@ browse it myself. None of them replaces the skills above; they feed them.
   - Feed filters: Product UI, Phone, Charts, Diagrams, Kinetic type, Shapes,
     Particles, Characters, Photos, Music, Code
   - Tested templates: `/templates` · Rewrite a prompt for my project: `/customize`
-  - When I want a video, find the closest entry, adapt its prompt to the
-    brief, then build it with `hyperframes` or `remotion`.
 
 **Backgrounds and gradients**
 - **Feral UI Gradient Builder**: https://feralui.dev/gradients

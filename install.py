@@ -38,16 +38,6 @@ UPSTREAM_SKILLS: dict[str, list[str]] = {
     "wheresryan22/anatomy": ["anatomy"],
     "lucasmarkes/hairline": ["hairline-create", "hairline-adopt"],
     "shadcn-ui/ui": ["shadcn"],
-    "heygen-com/hyperframes": [
-        "hyperframes", "hyperframes-cli", "hyperframes-registry",
-        "media-use", "reverse-any-video", "style-sampling",
-    ],
-    "remotion-dev/skills": [
-        "remotion-best-practices", "remotion-captions", "remotion-create", "remotion-docs",
-        "remotion-interactivity", "remotion-license", "remotion-maps", "remotion-markup",
-        "remotion-multimedia", "remotion-render", "remotion-saas", "remotion-studio",
-        "remotion-upgrade",
-    ],
 }
 
 ALL_AGENTS = ("antigravity", "codex", "claude")

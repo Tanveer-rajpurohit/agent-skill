@@ -1,8 +1,8 @@
 # Interface Design
 
-When the user wants to explore alternative interfaces for a chosen deepening candidate, use this parallel sub-agent pattern. Based on "Design It Twice" (Ousterhout) — your first idea is unlikely to be the best.
+When designing a major new seam or comparing alternative interfaces for a chosen deepening candidate, use this parallel exploration pattern (based on Ousterhout's "Design It Twice").
 
-Uses the vocabulary in [LANGUAGE.md](./LANGUAGE.md) — **module**, **interface**, **seam**, **adapter**, **leverage**.
+Uses the vocabulary in [LANGUAGE.md](./LANGUAGE.md): **module**, **interface**, **seam**, **adapter**, **leverage**.
 
 ## Process
 
@@ -12,7 +12,7 @@ Before spawning sub-agents, write a user-facing explanation of the problem space
 
 - The constraints any new interface would need to satisfy
 - The dependencies it would rely on
-- A rough illustrative code sketch to ground the constraints — not a proposal, just a way to make the constraints concrete
+- A rough illustrative sketch to ground the constraints (not a final proposal)
 
 Show this to the user, then immediately proceed to Step 2.
 
@@ -22,17 +22,17 @@ Spawn 3+ sub-agents in parallel using the Agent tool. Each must produce a **radi
 
 Give each agent a different design constraint:
 
-- Agent 1: "Minimize the interface — aim for 1–3 entry points max. Maximise leverage per entry point."
-- Agent 2: "Maximise flexibility — support many use cases and extension."
-- Agent 3: "Optimise for the most common caller — make the default case trivial."
+- Agent 1: "Minimize the interface: aim for 1 to 3 entry points max. Maximize leverage per entry point."
+- Agent 2: "Maximize flexibility: support diverse callers and clean extension."
+- Agent 3: "Optimize for the most common caller: make the default path ergonomic."
 
-Each sub-agent outputs:
+Each variant outputs:
 
-1. Interface (types, methods, params — plus invariants, ordering, error modes)
+1. Interface (types, methods, params, invariants, ordering, error modes)
 2. Usage example showing how callers use it
 3. What the implementation hides behind the seam
 4. Dependency strategy and adapters
-5. Trade-offs — where leverage is high, where it's thin
+5. Trade-offs (where leverage is high, where it stays thin)
 
 ### 3. Present and compare
 

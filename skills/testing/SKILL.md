@@ -1,12 +1,12 @@
 ---
 name: testing
 description: >
-  Write meaningful, maintainable tests at the right level. Trigger for: Go table-driven
-  tests, Go integration tests with a real DB, Go benchmarks, testify usage, React
-  component testing (Vitest + Testing Library), API/integration testing, mocking
-  strategy (when to mock vs hit real infra), test coverage strategy, "how do I test
-  this", "write tests for", "should I mock the DB", "my test is brittle", "what to
-  test in a React component", TDD workflow, and CI test setup.
+  Use when writing or fixing tests, or deciding how to test something: "write
+  tests for", table-driven tests in Go, Go benchmarks and integration tests
+  with a real DB, Vitest + Testing Library component tests, API and
+  integration tests, whether to mock the database or other infra, a brittle
+  or flaky test, what to test in a component, coverage strategy, TDD, and CI
+  test setup.
 ---
 
 # Testing Skill — Tests That Catch Real Bugs
@@ -273,3 +273,12 @@ only appear under load in production. Always on in CI, sometimes locally.
 ❌ Testing Library: queryByClass/id/testId   → queryByRole / queryByText
 ❌ No -race in CI                            → always run with race detector
 ```
+
+## TDD loop (when the behaviour is clear up front)
+
+Adapted from ECC's tdd-workflow idea (no text copied).
+1. Write the failing test from the user-visible behaviour or the bug report; run it and see it fail for the right reason.
+2. Write the minimum code to pass; run again.
+3. Refactor with tests green; run again.
+4. For bug fixes the regression test lands in the same commit as the fix.
+Skip strict TDD for spikes and UI exploration; add tests once the shape settles.

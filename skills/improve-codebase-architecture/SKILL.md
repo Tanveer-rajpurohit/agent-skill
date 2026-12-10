@@ -1,39 +1,54 @@
 ---
 name: improve-codebase-architecture
 description: >
-  Find deepening opportunities in a codebase, informed by the domain language in
-  CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve
-  architecture, find refactoring opportunities, consolidate tightly-coupled
-  modules, or make a codebase more testable and AI-navigable.
+  Modern codebase architecture review and refactoring workflow: uses git churn
+  hotspots, dependency/boundary audits, the Deletion Test, and Ousterhout deep
+  module principles to turn shallow, fragile, or tightly coupled code into
+  testable, maintainable modules. Use when refactoring, decoupling modules, or
+  improving repo architecture.
 ---
 
-# /improve-codebase-architecture
+# Improve Codebase Architecture
 
-Surface architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
+Identify structural friction in live codebases, find high-leverage consolidation
+and deepening opportunities, and execute clean refactors verified against
+existing tests. Do not depend on or generate `CONTEXT.md` or `docs/adr/` churn.
 
-## Architectural Vocabulary
+## Core Vocabulary
+Use the exact terms defined in [LANGUAGE.md](./LANGUAGE.md): **module**,
+**interface**, **implementation**, **depth**, **seam**, **adapter**,
+**leverage**, and **locality**.
 
-Use these terms exactly in every suggestion. Full definitions in [LANGUAGE.md](./LANGUAGE.md).
+## 1. Hotspot & Friction Scan (Target Where Code Changes)
+Do not audit frozen legacy files blindly. Rank high-ROI targets first:
+1. **Git churn hotspots**: Run `git log --since="90 days" --name-only --pretty=format:` to see which directories and large files actually change together frequently.
+2. **Design rules & boundaries** (if present): Read repo `DESIGN.md`, `package.json` / `go.mod`, and entrypoint routers before proposing moves.
+3. **Audit these concrete structural smells**:
+   - **Shallow wrappers & pass-throughs**: Apply the **Deletion Test** from [LANGUAGE.md](./LANGUAGE.md). If deleting a wrapper pushes zero real complexity to callers, inline or delete it; if 4+ callers duplicate the same plumbing, pull that work behind one deeper module.
+   - **God files & layer leaks**: Handlers or Server Actions mixing HTTP parsing, authorization, raw SQL queries, and third-party API calls in one 500-line file.
+   - **Client/server & cyclic coupling (Next.js / Go)**: Circular package imports in Go, client components pulling heavy server/ORM types across the RSC boundary, or shared utilities imported both ways.
+   - **Duplicated logic across variants**: Multiple handlers, cards, or validators copying the same control flow instead of sharing one parameterized helper or data table.
+   - **Unbound interfaces (YAGNI)**: Single-implementation interfaces or factories with one product (`Ponytail` rule). Collapse them unless two real adapters exist.
 
-- **Module**: Anything with an interface and an implementation.
-- **Interface**: Everything a caller must know to use the module correctly.
-- **Implementation**: The code inside a module.
-- **Depth**: Leverage at the interface (large behavior behind a small interface).
-- **Seam**: Where an interface lives; a place behavior can be altered without editing in place.
-- **Adapter**: A concrete thing satisfying an interface at a seam.
-- **Leverage**: What callers get from depth (more capability per unit of interface).
-- **Locality**: What maintainers get from depth (change/bugs concentrated in one place).
+## 2. Rank Candidates & Blast Radius
+Present 2 to 5 prioritized refactoring candidates in structured form:
+- **Priority**: `High ROI` (active churn + clear simplification), `Targeted`, or `Defer`
+- **Files & Hotspot Evidence**: Exact paths (`path/to/file.ts:42`) + churn/coupling observation
+- **Friction**: Why the current seam hurts testability, clarity, or change locality
+- **Proposed Deep Module / Seam**: Small interface + what complexity moves inside
+- **Blast Radius**: All callers and tests touched
 
-## Process
+Stop after presenting candidates and confirm which one to design or execute
+first (unless the user already pointed at a specific target).
 
-1. **Explore**: Read `CONTEXT.md` and ADRs. Walk the codebase to find friction (shallow modules, tight coupling, untested areas).
-2. **Present Candidates**: List numbered deepening opportunities with Files, Problem, Solution, and Benefits. Use architectural and domain vocabulary.
-3. **Grilling Loop**: Once a candidate is picked, drop into a conversation to walk the design tree. Update `CONTEXT.md` or create ADRs as needed.
+## 3. Design & Refactor Execution
+- **Major new seam (2+ adapters or cross-cutting core)**: Run "Design It Twice" via [INTERFACE-DESIGN.md](./INTERFACE-DESIGN.md) to compare 2 to 3 interface shapes on **depth**, **locality**, and **caller ergonomy** before editing.
+- **Localized consolidation / cleanup**: Skip multi-agent ceremonies; verify existing callers cleanly and plan edits directly.
+- **Safe execution loop**:
+  1. Ensure existing tests cover current behavior (or add a quick characterization test first via `testing`).
+  2. Refactor incrementally in one reviewable slice; update every downstream caller cleanly and delete dead code rather than commenting it out.
+  3. Run full `verification-loop` (`tsc`/`go vet`, lint, unit/integration tests, diff review) before reporting completion.
 
-## Supporting Documentation
-
-### [LANGUAGE.md](./LANGUAGE.md)
-Full architectural language and principles.
-
-### [INTERFACE-DESIGN.md](./INTERFACE-DESIGN.md)
-Pattern for exploring alternative interface designs.
+## Supporting References (Load on Demand)
+- [LANGUAGE.md](./LANGUAGE.md): Precise definitions (`module`, `interface`, `depth`, `seam`, `adapter`) and the Deletion Test.
+- [INTERFACE-DESIGN.md](./INTERFACE-DESIGN.md): "Design It Twice" workflow for comparing alternative interfaces on major seams.

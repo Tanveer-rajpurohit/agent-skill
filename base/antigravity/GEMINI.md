@@ -7,43 +7,42 @@ It is required on every new task and every new kind of request in a
 conversation. Skipping it is the most common way you produce worse work
 than expected.
 
-1. Read the user's request and match it against the table below. Match on
-   meaning, not exact words. One task often matches several rows.
-2. For every row that matches, **open and read that `SKILL.md` with your
-   file-read tool before you plan, answer, or edit anything** (or use your
-   skill activation tool / `/skills` if it is available). Then read only the
-   sub-files that SKILL.md tells you to for this task.
-3. Start your first reply with one line: `Skills loaded: frontend (BUILD), gsap`
-   or `Skills loaded: none matched`. This line is mandatory so the user can
-   see the gate ran.
-4. If you are unsure whether a skill applies, load it. Reading one file costs
-   little; skipping the right skill costs a lot.
-5. When the conversation switches to a different kind of task, run the gate
-   again.
+1. Match meaning, not exact words, against the table below (multi-match is normal).
+2. Read every matching `SKILL.md` before planning, answering, or editing, then load only the references that file names for this task.
+3. Start your first reply with `Skills loaded: frontend (BUILD), motion` or `Skills loaded: none matched` (mandatory so the user sees the gate ran).
+4. When unsure whether a skill applies, load it; re-run the gate if the task shifts.
 
 | If the task involves... | Read this skill first |
 |---|---|
-| ANY UI: `.tsx/.jsx/.vue/.svelte/.html/.css`, Tailwind, components, pages, layout, styling, colour, fonts, dark mode, responsive, animation, landing page, dashboard, design review, a11y, "make it look better", Figma, design tokens, theme | `{{GEMINI_HOME}}/skills/frontend/SKILL.md` (then pick its mode: BUILD, LANDING, REVIEW, FIX, SYSTEM) |
-| shadcn/ui, `components.json` | `{{GEMINI_HOME}}/skills/shadcn/SKILL.md` (with frontend) |
-| Astryx, `@astryxdesign/*` | `{{GEMINI_HOME}}/skills/astryx/SKILL.md` (with frontend) |
-| GSAP, ScrollTrigger, timelines, scroll animation, `useGSAP` | `{{GEMINI_HOME}}/skills/gsap/SKILL.md` |
-| Go code: handlers, chi, sqlc, pgx, JWT, goroutines, gRPC, WebSockets in Go | `{{GEMINI_HOME}}/skills/go-backend/SKILL.md` |
+| Design brief, positioning, copy voice, visual direction, `DESIGN.md`, tokens | `{{GEMINI_HOME}}/skills/design-direction/SKILL.md` (before `frontend` if `DESIGN.md` missing) |
+| ANY UI: `.tsx/.jsx/.vue/.svelte/.html/.css`, Tailwind, styling, colour, dark mode, responsive, landing page, dashboard, review, a11y, tokens | `{{GEMINI_HOME}}/skills/frontend/SKILL.md` (pick BUILD, LANDING, REVIEW, FIX, or SYSTEM) |
+| Motion taste, transitions, micro-interactions, scroll feel, audit | `{{GEMINI_HOME}}/skills/motion/SKILL.md` |
+| GSAP, ScrollTrigger, timelines, Flip, Draggable, SplitText, `useGSAP` | `{{GEMINI_HOME}}/skills/gsap/SKILL.md` |
+| Blender / `bpy` scenes, packaging renders, HDRIs, glTF/GLB | `{{GEMINI_HOME}}/skills/blender-3d/SKILL.md` |
+| GLSL/WGSL shaders, WebGL/WebGPU, three.js, R3F, image/trail FX | `{{GEMINI_HOME}}/skills/shaders/SKILL.md` |
+| shadcn/ui, `components.json` | `{{GEMINI_HOME}}/skills/shadcn/SKILL.md` (with `frontend`) |
+| Astryx, `@astryxdesign/*` | `~/.agents/skills/astryx/SKILL.md` (with `frontend`) |
+| Market sizing, sector overview, competitor landscape, peer comps | `{{GEMINI_HOME}}/skills/market-research/SKILL.md` |
+| Product discovery, PRDs, brainstorm, research synthesis, sprint plan | `{{GEMINI_HOME}}/skills/product-management/SKILL.md` |
+| Brand voice, launch copy, campaigns, email flows, SEO audit | `{{GEMINI_HOME}}/skills/marketing/SKILL.md` |
+| Workspace tasks (`TASKS.md`), persistent memory, daily check-ins | `{{GEMINI_HOME}}/skills/productivity/SKILL.md` |
+| Incident response, deploy checklists, tech debt, standups, runbooks | `{{GEMINI_HOME}}/skills/engineering-ops/SKILL.md` |
+| Scoping MVP/feature specs, slices, API contracts, telemetry, launches | `{{GEMINI_HOME}}/skills/product-engineering/SKILL.md` |
+| Postgres schema, migrations, indexes, `EXPLAIN`, pooling, RLS, `pgvector` | `{{GEMINI_HOME}}/skills/postgres-best-practices/SKILL.md` |
+| Go handlers, chi, sqlc, pgx, JWT, goroutines, gRPC, WebSockets | `{{GEMINI_HOME}}/skills/go-backend/SKILL.md` |
 | WebRTC, MediaSoup, SFU, transports, producers, consumers | `{{GEMINI_HOME}}/skills/mediasoup-webrtc/SKILL.md` |
-| System design, scaling, DB choice, caching, queues, CAP | `{{GEMINI_HOME}}/skills/system-design/SKILL.md` |
-| Writing or fixing tests, mocking, coverage | `{{GEMINI_HOME}}/skills/testing/SKILL.md` |
+| System design, scaling, DB choice, caching, queues, ADRs | `{{GEMINI_HOME}}/skills/system-design/SKILL.md` |
+| Bugs, failing tests, unexpected behavior, race/async failures | `{{GEMINI_HOME}}/skills/systematic-debugging/SKILL.md` |
+| Writing or fixing tests, mocking, coverage, TDD | `{{GEMINI_HOME}}/skills/testing/SKILL.md` |
+| Security audit/scan, OWASP, authz/IDOR, RSC/Server Actions, AI safety, secrets | `{{GEMINI_HOME}}/skills/security-checklist/SKILL.md` |
+| Pre-commit / PR build, types, lint, test, secret and sink scan | `{{GEMINI_HOME}}/skills/verification-loop/SKILL.md` |
 | Reviewing a branch or diff against standards and spec | `{{GEMINI_HOME}}/skills/spec-review/SKILL.md` |
-| Refactoring, architecture, deepening modules, decoupling | `{{GEMINI_HOME}}/skills/improve-codebase-architecture/SKILL.md` |
+| Refactoring, git churn hotspots, deepening modules, decoupling | `{{GEMINI_HOME}}/skills/improve-codebase-architecture/SKILL.md` |
 | "Grill me", challenge a plan or design | `{{GEMINI_HOME}}/skills/grill-me/SKILL.md` |
 | Rewriting AI-sounding prose | `{{GEMINI_HOME}}/skills/humanizer/SKILL.md` |
-| "Caveman mode", "less tokens", "be brief" | `{{GEMINI_HOME}}/skills/caveman/SKILL.md` |
-| Isometric explainer figure, "how does X work" diagram | `{{GEMINI_HOME}}/skills/anatomy/SKILL.md` |
-| Pointer-reactive line figure, animate an SVG icon or logo | `{{GEMINI_HOME}}/skills/hairline-create/SKILL.md` or `{{GEMINI_HOME}}/skills/hairline-adopt/SKILL.md` |
-| Video from HTML, motion graphics, captions, product film | `{{GEMINI_HOME}}/skills/hyperframes/SKILL.md` |
-| Video in React with Remotion | `{{GEMINI_HOME}}/skills/remotion-best-practices/SKILL.md` |
+| Capturing reusable fixes (`/learn`) or compact handoffs | `{{GEMINI_HOME}}/skills/continuous-learning/SKILL.md` or `strategic-compact/SKILL.md` |
 
-Example: "fix the navbar on mobile" means read `frontend/SKILL.md`, choose
-FIX mode, read `frontend/fix-patterns.md`, then start. "Add a Go endpoint
-with a test" means read `go-backend` and `testing` first.
+Example: "fix mobile nav" -> `frontend/SKILL.md` (FIX) -> `references/fix-patterns.md`. "Go endpoint + test" -> `go-backend` + `testing`.
 
 ---
 
@@ -170,7 +169,7 @@ Do not write code or modify files in this mode.
    modes, and data flow before an approach is locked in.
 3. **Micro-snippets only.** At most 3 to 5 lines to show a shape or a piece of
    syntax, and only when it helps. I write the implementation.
-4. **Use the skills.** `grill-me` and `system-design` fit this mode well.
+4. **Use the skills.** `grill-me`, `system-design`, and `product-engineering` fit this mode well.
 
 ---
 
@@ -200,23 +199,11 @@ for one as a deliberate creative choice. They make a product look generated.
 19. Arbitrary spacing (7px, 13px, 22px) instead of a 4px/8px scale
 20. Grain or noise texture overlays applied everywhere
 
-Rules 13 and 14 also apply to any prose written for other people: READMEs,
-landing copy, commit messages, PR descriptions.
+Rules 13 and 14 apply to all prose. Also reject: pill-itis (`rounded-full` tags outside CTAs), white/black section checkerboards, motionless static layouts lacking Lenis/GSAP life, and unstyled OS chrome (`::selection`, scrollbars, native `<select>`).
 
-### The frontend rule: always load the `frontend` skill for UI work
+### The frontend rule: always load `design-direction` / `frontend` for UI work
 
-Before writing, changing, reviewing, or planning anything a user will see,
-read the `frontend` skill (`{{GEMINI_HOME}}/skills/frontend/SKILL.md`), pick its mode, and
-follow it. This is the Skill Gate in Step 0; never skip it.
-This holds even when I do not mention design or the skill by name.
-
-It counts as UI work when the task touches any of:
-- `.tsx` / `.jsx` / `.vue` / `.svelte` / `.html` / `.css` files, Tailwind
-  classes, a theme, tokens, or `globals.css`
-- pages, components, layouts, forms, modals, navigation, empty or error states
-- styling, spacing, typography, colour, dark mode, responsiveness, animation
-- landing pages, marketing sites, portfolios, dashboards, emails with markup
-- a screenshot or Figma link of a design, or "make it look better"
+Before creating or changing UI, read `design-direction` (if `DESIGN.md` is missing) and `frontend` (`{{GEMINI_HOME}}/skills/frontend/SKILL.md`). This is mandatory even when design is unmentioned, touching `.tsx/.jsx/.vue/.svelte/.html/.css`, tokens, pages, layouts, controls, dark mode, responsive layout, emails, or visual audits.
 
 | Task | Mode |
 |---|---|
@@ -224,68 +211,38 @@ It counts as UI work when the task touches any of:
 | Landing, marketing, or portfolio page | LANDING |
 | "Review / audit / check" UI, a11y, UX, motion | REVIEW |
 | Bug, broken layout, de-slop, redesign, polish | FIX |
-| Tokens, theme, text styles, dark mode, design system, Figma design, Figma to code | SYSTEM |
+| Tokens, theme, text styles, dark mode, design system | SYSTEM |
 
-Chain modes when the task needs it: SYSTEM before BUILD in a project with no
-tokens; REVIEW before FIX. A one-line copy or class tweak still follows the
-skill's standards, but needs no full mode run. Pair it with `shadcn` or
-`astryx` when the project uses them, and with `gsap` for animation code.
+Pair `frontend` with `shadcn` or `astryx` when used, plus `motion` and `gsap`. Keep one continuous dominant ground (max 1 to 2 contrast bands total, zero white/black flipping), wire `Lenis` + `gsap.ticker` + `ParallaxRevealImage` / `SplitText` so UI feels alive, theme `::selection`/scrollbars/custom dropdowns, and inspect 2-3 captures in `design-direction/assets/references/web/` + stage real imagery for `LANDING` work.
 
 ---
 
 ## 5. The skills library
 
-Skills live in `{{GEMINI_HOME}}/skills/`. The full trigger table with paths is
-in Step 0 at the top of this file; use it on every task.
+Active skills live in `{{GEMINI_HOME}}/skills/` (plus `~/.agents/skills/` for `astryx`, `agent-browser`, `find-skills`). Archived video/SVG packs stay in `{{GEMINI_HOME}}/skills-archive/`.
 
-Notes:
-
-- `frontend` is a router over sub-guides in its folder: `impeccable/` (craft
-  passes), `motion/` (Emil Kowalski taste), `taste/` (direction presets and
-  redesign), `ui-design/`, `web-design-guidelines/` (Vercel),
-  `landing-page/` and `design-system/` (Elaya), and `fix-patterns.md`. Its SKILL.md
-  says which to load per mode and resolves conflicts between them; the slop
-  rules here always win. `gsap`, `remotion-best-practices`, and `hyperframes`
-  are routers too. Load the router, then only the sub-guide the task needs.
-- For bug-hunting on a diff, do a correctness review of the diff yourself
-  (logic, edge cases, error paths, security). `spec-review` is my standards-and-spec review. They do
-  different jobs and can both run.
-- Astryx and the skills from skills.sh suggest `npm` in their examples. The
-  project's package manager still wins: use `pnpm add` / `pnpm dlx` in my repos.
-- Remotion needs a paid company licence for companies with 4+ people. Check
-  `remotion-license` before using it in client or company work.
+- Full delivery pipeline: `market-research` -> `product-management` -> `product-engineering` -> `design-direction` -> `motion`/`gsap`/`frontend` -> `verification-loop`.
+- `design-direction`: positioning, copy voice, tokens, `DESIGN.md`, `contrast.py`. `frontend`: BUILD/LANDING/REVIEW/FIX/SYSTEM + `slop_scan.py`.
+- `motion`: timing, Lenis/ScrollTrigger choreography, reduced-motion audits; `gsap`: GSAP plugin mechanics.
+- Ops & domain packs: `marketing`, `productivity`, `engineering-ops` (plus `go-backend`, `postgres-best-practices`, `systematic-debugging`, `spec-review`). Use `pnpm add` / `pnpm dlx` in my repos.
 
 ### Picking the right tool for the job
 
 ```text
 What are we making?
 |
-+- App / product UI (dashboards, settings, forms, tables)
-|    +- repo already has components.json ------> shadcn  (+ frontend BUILD)
-|    +- repo already uses @astryxdesign -------> astryx  (+ frontend BUILD)
-|    +- new React 19 project ------------------> astryx or shadcn: recommend one,
-|                                                 say why, then go
-|
-+- Marketing / landing / portfolio page ------> frontend LANDING (taste, impeccable)
-|                                                 + gsap for scroll and motion
-|
-+- Hero / section background, wallpaper, -----> feralui MCP (create_gradient)
-|  OG image                                       or Book of Shapes pattern
-|
-+- Micro-interactions (buttons, loaders, ------> frontend/motion
-|  hold-to-confirm, scramble text)                + ideas from The Kitchen (below)
-|
-+- "How does X work" figure for docs or blog -> anatomy (physical machine)
-|                                                 or hairline (light line art)
-|
-+- Motion graphics video / product film ------> hyperframes (HTML to video)
-|                                                 or remotion (React to video)
-|                                                 + a prompt from Prompt Motion
-|
-+- Fixing or auditing existing UI ------------> frontend REVIEW, then FIX
-|
-+- Tokens, theme, design system, Figma ------> frontend SYSTEM (code or Figma;
-                                                  Figma MCP needs a login)
++- Product strategy / launch -----------------> market-research -> product-management
+|                                                 -> marketing -> product-engineering (+ grill-me)
++- Backend / Go / Postgres feature -----------> product-engineering + go-backend / postgres-best-practices
++- Brand identity / DESIGN.md / copy voice ---> design-direction (contrast.py, DESIGN-TEMPLATE.md)
++- App UI (dashboards, settings, forms) ------> shadcn (components.json) or astryx (@astryxdesign)
+|                                                 + frontend BUILD (for new React 19: recommend one first)
++- Marketing / landing / portfolio page ------> design-direction -> frontend LANDING + motion / gsap
++- Hero bg / wallpaper / OG ------------------> feralui MCP (create_gradient) or Book of Shapes
++- Photoreal product/packaging mockup --------> blender-3d (or image-generator subagent)
++- WebGL / WebGPU / shader FX ----------------> shaders
++- Micro-interactions (buttons, loaders) -----> motion + gsap + ideas from The Kitchen
++- Auditing / tokens / debugging -------------> frontend REVIEW->FIX | SYSTEM | systematic-debugging->testing
 ```
 
 Whatever the tool, the 20 slop rules in section 4 still apply, including to
@@ -309,15 +266,15 @@ asset licence before it ships.
 - **File work**: use your built-in file read, edit, and write tools; search
   with `rg` or your grep tool. Do not edit files through shell redirection,
   `sed -i`, or PowerShell `Set-Content`.
-- **`memory` MCP** holds a knowledge graph of my projects.
-  When I start work on one of them, search it for that project's architecture
-  and conventions before asking me to re-explain. Add an entry only for a
-  durable architectural decision or project invariant.
+- **`memory` MCP** holds a knowledge graph of my projects. When I start work
+  on one, search it for architecture and conventions before asking me again.
+  Add an entry only for a durable decision or project invariant.
 - **`stitch` MCP** is Google Stitch, for generating screens and design systems
-  from a prompt or a DESIGN.md. See `frontend/taste/stitch-skill` (the Stitch MCP server is named `stitch`).
+  from a prompt or a DESIGN.md. See `design-direction/references/design-system-tokens.md`
+  (the Stitch MCP server is named `stitch`).
 - **`context7` MCP** fetches current, version-specific library docs. Use it
   before writing code against any library API you are not certain of
-  (Next.js, React, GSAP, Remotion, pgx, chi, MediaSoup, Tailwind...), and
+  (Next.js, React, GSAP, pgx, chi, MediaSoup, Tailwind...), and
   whenever the repo pins a version newer than you know well.
 - **`chrome-devtools` MCP** drives a real Chrome: open the running app,
   screenshot it, read console errors and network requests, run performance
@@ -396,5 +353,6 @@ Before calling work complete:
 
 Before you act on any task: match it to the table in Step 0, read the matching
 `SKILL.md` files, and begin your reply with `Skills loaded: ...`. For any UI
-work that always includes `frontend`. Then follow the skill, the 20 slop
-rules, and the definition of done, and verify before you report.
+work that always includes `frontend` (and `design-direction` if no `DESIGN.md`
+exists). Then follow the skill, the 20 slop rules, and the definition of done,
+and verify before you report.
