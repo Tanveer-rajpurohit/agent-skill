@@ -13,7 +13,7 @@ description: >
 
 Decide with numbers and trade-offs. Start from the simplest thing that works
 on the stack already in use (usually Postgres + a cache), find the real
-bottleneck, and only then add parts. Stack defaults: see the user's `your global agent instructions file`.
+bottleneck, and only then add parts.
 
 ## Hard rules
 

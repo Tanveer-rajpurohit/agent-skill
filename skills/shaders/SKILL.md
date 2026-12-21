@@ -60,7 +60,7 @@ Pick the lowest rung that holds. A CSS blur with a conic gradient covers most
    8 to 12 steps/s (quantise time), not 60.
 9. **Colour.** Work in linear, output sRGB. three: `texture.colorSpace =
    SRGBColorSpace` for colour maps only.
-10. Slop rules from `your global agent instructions file` apply: no purple-to-blue blends, no grain
+10. Slop rules from the `frontend` skill apply: no purple-to-blue blends, no grain
     everywhere, no cursor glow follower unless asked.
 
 ## Owner patterns (with evidence)

@@ -28,7 +28,7 @@ Do not audit frozen legacy files blindly. Rank high-ROI targets first:
    - **God files & layer leaks**: Handlers or Server Actions mixing HTTP parsing, authorization, raw SQL queries, and third-party API calls in one 500-line file.
    - **Client/server & cyclic coupling (Next.js / Go)**: Circular package imports in Go, client components pulling heavy server/ORM types across the RSC boundary, or shared utilities imported both ways.
    - **Duplicated logic across variants**: Multiple handlers, cards, or validators copying the same control flow instead of sharing one parameterized helper or data table.
-   - **Unbound interfaces (YAGNI)**: Single-implementation interfaces or factories with one product (`Ponytail` rule). Collapse them unless two real adapters exist.
+   - **Unbound interfaces (YAGNI)**: Single-implementation interfaces or factories with one product. Collapse them unless two real adapters exist.
 
 ## 2. Rank Candidates & Blast Radius
 Present 2 to 5 prioritized refactoring candidates in structured form:

@@ -16,7 +16,7 @@ description: >
 The judgment layer for motion. It answers whether to animate, with what tool,
 at what values, and whether the result passes. API detail for GSAP lives in the
 `gsap` skill (`../gsap/SKILL.md`); load it once the tool is GSAP.
-The 20 slop rules in `your global agent instructions file` still win (no fade-in on every section, no
+The 20 slop rules in the `frontend` skill still win (no fade-in on every section, no
 cursor-following glow, no opacity-fade hover buttons).
 
 ## 0. Three questions before any code

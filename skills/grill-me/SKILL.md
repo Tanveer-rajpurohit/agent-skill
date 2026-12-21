@@ -37,7 +37,7 @@ the next vector once the current constraint is concrete.
 4. **Security & Trust Boundaries**:
    - Where does untrusted input enter (body, query, headers, Server Actions, webhooks, LLM tool outputs)?
    - Is object-level authorization (`WHERE id = $1 AND owner_id = $2`) enforced at the boundary?
-5. **Complexity & YAGNI (The Ponytail Check)**:
+5. **Complexity & YAGNI**:
    - Which abstraction here has only one caller or one implementation today?
    - Can stdlib, a DB constraint, or an existing helper replace a new layer?
 6. **Contract & Naming Clarity**:

@@ -77,7 +77,9 @@ If something could not be verified, say so plainly.
 
 ## UI work
 
-I want award-level UI (the Awwwards bar), never generic AI-looking UI.
+I want award-level UI (the Awwwards bar). Avoid the named default patterns in
+the `frontend` skill's slop list, and treat any default style a first draft
+falls into the same way.
 
 - Load the `frontend` skill for any UI task, and `design-direction` first when
   the project has no `DESIGN.md`. Use `motion`, `gsap` and `shaders` when the
