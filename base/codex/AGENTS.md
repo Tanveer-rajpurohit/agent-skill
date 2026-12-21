@@ -12,6 +12,11 @@ over this file when they disagree.
 My machine is usually Windows, but check before assuming: detect the OS, shell
 and package manager (from the lockfile) and use what is there.
 
+The `memory` MCP holds a knowledge graph of my projects.
+When work starts on one of them, search it for that project's architecture
+and conventions before asking me to re-explain. Add an entry only for a
+durable architectural decision or project invariant.
+
 ## How to size a task
 
 - **Small** (a bug fix, a small feature that fits in a few files): just do it.
