@@ -23,10 +23,12 @@ backed up to `~/.agent-skill-backup/`.
 
 ## What you get
 
-- **Base prompt** per agent, with your profile in section 1.
+- **Base prompt** per agent, with the top of your profile in it. Anything below
+  `<!-- reference -->` in the profile (taste, past work, local code paths) is
+  installed beside the prompt and read only when needed.
 - **Skills in this repo:** frontend, gsap, go-backend, mediasoup-webrtc,
   system-design, testing, spec-review, improve-codebase-architecture, grill-me,
-  humanizer, caveman.
+  humanizer.
 - **Skills fetched from upstream:** anatomy, hairline, shadcn, HyperFrames,
   Remotion, and Astryx (with `--astryx`).
 - **MCP servers:** context7, chrome-devtools, feralui, memory, and stitch (needs
@@ -55,7 +57,6 @@ The skills build on work by [impeccable](https://github.com/pbakaus/impeccable)
 [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines),
 [Elaya Design](https://github.com/elayadesign/ai-design-skills),
 [Matt Pocock](https://github.com/mattpocock/skills),
-[humanizer](https://github.com/blader/humanizer),
-[GSAP skills](https://github.com/greensock/gsap-skills) and
-[caveman](https://github.com/JuliusBrussee/caveman). Their licences are in
+[humanizer](https://github.com/blader/humanizer) and
+[GSAP skills](https://github.com/greensock/gsap-skills). Their licences are in
 `licenses/`. Remotion needs a paid company licence for companies of 4+ people.

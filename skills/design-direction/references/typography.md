@@ -1,66 +1,93 @@
 # Typography
 
-Typeface carries the personality. Choose it first. Owner ban list applies by default: Inter, Roboto, Arial, Open Sans, Instrument Sans, system-ui as the chosen face; Instrument Serif and Playfair Display overused; Space Grotesk plus Instrument Serif is banned as a pair (an explicit project decision like Overdot's can override). Never reuse the last project's pairing.
+Nothing here is a default. Faces are listed so you can compare several, then
+look further. Never reuse the last project's pairing.
 
 ## Choose
 
-1. Three adjectives for the subject's voice. Test candidates on the real headline copy.
-2. Display face for that voice; text face quiet, readable at 15 to 18px, clearly different in structure (grotesque with serif, geometric with humanist, wide with narrow).
-3. One family with width and weight contrast is often enough. Two maximum, a third (mono, script) only when content needs it. A mono face for "technical feel" with no code or data is a tell.
-4. Check weights, real italics, numerals and script support. Devanagari and Gujarati need a matching face (Noto, Hind, Mukta).
-5. Check the licence and write it into the DESIGN.md. Overdot parked faces for licence reasons (personal-use only, Adobe-kit only).
+1. **Read the real headline aloud.** Who is speaking: a mechanic, a librarian, a
+   referee, a host? Write that voice down; it is a better brief than adjectives.
+2. **Shortlist three display faces from different groups** below or from the
+   sources. Set the actual headline in each at the actual size. Pick by looking.
+3. **Text face:** quiet, readable at 15 to 18px, different in structure from the
+   display face. Often one family with width or weight range is enough. Two at
+   most; a third only for real code or data.
+4. **Check** weights, numerals, language support and licence. Write the licence
+   into `DESIGN.md`.
 
-## Sources (check each licence)
+Habits to avoid as the chosen face: Inter, Roboto, Arial, Open Sans, system-ui.
+Overused as "taste": Space Grotesk, Instrument Serif, Playfair Display, Fraunces,
+Georgia. Use one only if the brand already owns it or the user asks.
 
-- Fontshare (ITF Free Font License, commercial use and web embedding allowed, no resale): https://www.fontshare.com. Examples: Cabinet Grotesk, Clash Display, Switzer, Zodiak, Boska, Erode, Gambetta, Sentient.
-- Free Faces Gallery (per-font licences): https://www.freefaces.gallery.
-- Google Fonts (mostly OFL): variable families with optical size, such as Bricolage Grotesque, Fraunces, Hanken Grotesk, Geist Pixel.
-- Owner uses licensed foundry faces too (PP Neue Montreal, PP Mori from Pangram Pangram, self-hosted via `next/font/local`). Check that the licence covers web use before shipping.
-- Popular picks (Satoshi, General Sans, Fraunces + DM Sans) are common AI choices now; use with a twist or choose a neighbour.
+## Options by voice
 
-## Pairing logic
+All on Google Fonts (checked 2026-12) unless marked FS for Fontshare. Order means
+nothing.
 
-| Logic | Feel |
+| Voice | Faces to compare |
 |---|---|
-| Wide assertive display plus neutral grotesque | Tech, product, sport |
-| Soft grotesque display plus sharp serif text | Culture, food, lifestyle |
-| High-contrast serif plus geometric sans | Fashion, editorial |
-| Heavy condensed display plus humanist sans | Packaging, events |
-| Quirky display plus very plain body | Playful consumer |
-| Sans display plus mono for real data | Fintech, dev tools, science |
-| One variable family, weight and width extremes | Product systems, minimal |
+| Exact, engineered | Host Grotesk, Schibsted Grotesk, Hanken Grotesk, Switzer (FS) |
+| Friendly, spoken | Familjen Grotesk, Gabarito, Bricolage Grotesque, Rethink Sans |
+| Reading, literary | Newsreader, Literata, Source Serif 4, Sentient (FS) |
+| Institution, record | STIX Two Text, Libre Caslon Condensed, Spectral, Besley |
+| Loud, poster | Anybody (width axis), Big Shoulders, Unbounded, Clash Display (FS) |
+| Tight, sporting | Archivo (width axis), Sofia Sans Extra Condensed, Barlow Condensed |
+| Hand-made, odd | Young Serif, Caprasimo, Gloock, Texturina, Grenze Gotisch |
+| Signal, machine | Doto, Geist Pixel, Martian Mono, Sometype Mono |
+| Plain and very legible | Atkinson Hyperlegible Next, Radio Canada Big, Commissioner |
+| Indian scripts with Latin | Anek (Latin, Devanagari, Gujarati; width axis), Mukta, Hind Vadodara, Rasa, Tiro Devanagari Hindi |
 
-Weight extremes (200 and 900, as in the owner's PP Mori studies) beat four neighbouring weights.
+Sources beyond this: https://www.fontshare.com (ITF Free Font License),
+https://www.freefaces.gallery (licence per font), independent foundries when
+there is a budget. Confirm web use before shipping.
 
-## Scale, measure, rhythm
+## Pairing
 
-- Modular ratio: 1.2 dense UI, 1.25 general, 1.333 editorial, 1.5 poster. 6 to 8 steps. At most four sizes in one view (Overdot rule).
-- Display may break the scale at 3x to 10x body. Fluid: `clamp(2.5rem, 1.2rem + 6vw, 7rem)`.
-- Body 16 to 18px, never below 14px for required reading; optional meta 11 to 12px.
-- Measure 45 to 75 characters (`max-width: 62ch`). Leading: body 1.5 to 1.65, subheads 1.25 to 1.35, display 0.9 to 1.1; serif text a touch looser.
-- `text-wrap: balance` on headings, `pretty` on paragraphs.
-- Tracking: display -0.02em to -0.05em, body default, small caps or caps labels +0.04em to +0.14em. Prefer not setting labels in caps.
-- Tabular numerals (`font-variant-numeric: tabular-nums`) for data, prices, counters. Variable fonts: use `opsz`, `wght`, `wdth` axes, `font-optical-sizing: auto`.
-- Real weights and italics only. No faux bold or italic.
+Contrast one thing clearly and keep the rest related.
 
-## Tells to avoid (from Anthropic frontend-design and the owner)
+| Contrast | Tends to feel |
+|---|---|
+| Wide display, narrow text | Product, sport |
+| Soft display, sharp serif text | Food, culture |
+| Heavy condensed display, humanist text | Packaging, events |
+| Odd display, very plain text | Playful, consumer |
+| Old-style serif display, engineered sans text | Record, law, archive |
+| One family at two extreme widths or weights | Systems, minimal |
 
-Accenting one word in a headline with italic, bold or colour; tracked ALL-CAPS eyebrow above every heading; numbered 01/02/03 on non-sequences; middle-dot meta strings; "WORD, fragment" labels; arrows appended to every link; gradient-filled text.
+Weight extremes (200 with 900) beat four neighbouring weights.
 
-## Alignment and display
+## Scale
 
-Left-align paragraphs; centre only short ceremonial lines. Treat the headline as an image: size, crop, overlap, stepped second line (Overdot indents it 1.4em). Tiny corner metadata against huge type creates scale drama.
+Pick a ratio and generate the steps; do not eyeball sizes. The user's own
+instructions on ratio win.
+
+| Ratio | Use |
+|---|---|
+| 1.2 | Dense app screens, tables |
+| 1.25 to 1.333 | General sites, editorial |
+| 1.5 to 1.618 | Expressive landing pages with few text levels |
+
+- Three or four sizes in one view. The largest can break the scale if it is
+  treated as an image.
+- Fluid: `clamp()` between a 320px and a 1500px viewport (utopia.fyi). A fluid
+  size must still grow with browser zoom, so keep a `rem` part in it.
+- Body 16 to 18px on reading pages, 14px minimum in dense UI, 11 to 12px only for
+  optional detail.
+- Line height: body 1.45 to 1.65, subheads 1.25 to 1.35, display 0.9 to 1.1.
+- Measure 45 to 75 characters. `balance` on headings, `pretty` on paragraphs.
+- Tracking: large display slightly negative by eye, body untouched, short caps
+  +0.05em to +0.12em. Fix it per face; there is no universal value.
+- `tabular-nums` for prices, tables and counters.
+
+## Layout with type
+
+Align paragraphs left; centre only short ceremonial lines. Hierarchy comes from
+size, weight, colour and position together: quiet the secondary text before
+enlarging the primary. A headline can be cropped, stacked, stepped or set very
+small in a large field. Choose one such move, and only if it suits the voice.
 
 ## Loading
 
-WOFF2, `font-display: swap`, preload one or two files, subset when self-hosting, at most 2 families and 4 to 6 files, metric-matched fallback with `size-adjust`. Next.js: `next/font/google` or `next/font/local`. Published artifacts accept only Google Fonts stylesheets.
-
-## Sourced numbers (see `books-and-methods.md` for tags)
-
-- **Body** (Butterick): 15 to 25px on screen, line height 1.2 to 1.45 for text faces (the 1.5 to 1.65 above suits long reading in open faces; pick by x-height), 45 to 90 characters per line. Bringhurst's 66 characters is the target, `--measure: 60ch` the Every Layout axiom.
-- **Caps** (Butterick): under one line, tracking +0.05em to +0.12em. Real small caps only.
-- **Emphasis**: bold or italic, never both; no underline except links.
-- **Hierarchy** (Refactoring UI, Lupton): size, weight, colour and position together. Two weights and two or three text colours carry most UI. De-emphasise secondary text instead of enlarging primary.
-- **Fluid scale** (Utopia): min viewport 320px with ratio about 1.2, max about 1500px with ratio about 1.333; generate `clamp()` steps at utopia.fyi and map roles to steps (h1 step 5, h2 step 4, body step 0, meta step -1).
-- **Grid tie-in** (Muller-Brockmann): baseline unit = body line height; vertical spacing in whole multiples of it.
-- **Owner pattern**: mono for metadata and labels, dot-matrix or pixel display only when the idea is about signal, data or screens (see `visual-references.md` web section).
+WOFF2, `font-display: swap`, preload one or two files, subset when self-hosting,
+four to six files in total, fallback matched with `size-adjust`. In Next.js use
+`next/font/google` or `next/font/local`. Real weights and italics only.

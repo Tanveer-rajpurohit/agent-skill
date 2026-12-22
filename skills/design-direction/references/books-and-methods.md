@@ -27,7 +27,7 @@ Paraphrased rules from the canon of brand and visual design. Each rule names its
 ## 3. Type
 
 1. **Body text first** [F, Butterick, Practical Typography]: 15 to 25px on the web, line spacing 120 to 145 percent, line length 45 to 90 characters. Choose the body face before the display face.
-2. **Avoid system fonts and most free fonts for identity** [F, Butterick]. A professional face is the cheapest visible upgrade; the owner's ban list in `typography.md` is stricter.
+2. **Avoid system fonts and most free fonts for identity** [F, Butterick]. A professional face is the cheapest visible upgrade; the list of habits in `typography.md` is stricter.
 3. **Caps get tracking** [F, Butterick]: 5 to 12 percent extra on caps and small caps, caps only for under one line. Real small caps only.
 4. **Emphasis sparingly** [F, Butterick]. Bold or italic, never both; no underline except links.
 5. **Choose a scale and keep to it** [K, Bringhurst, Elements of Typographic Style]. A traditional or modular scale gives sizes that relate; arbitrary sizes read as noise.
@@ -62,4 +62,4 @@ Paraphrased rules from the canon of brand and visual design. Each rule names its
 2. **Touchpoint test** [F, Wheeler phase 4]. Apply the system to at least five real artefacts (site hero, social card, app icon, email, document) before freezing.
 3. **Governance** [F, Wheeler phase 5]. Tokens, a usage page and do and don't examples; a brand without rules drifts in six months.
 4. **Flexible, not loose** [K, Wolff Olins, Collins]. Fix two or three constants (type, one colour, one shape) and let imagery and layout vary.
-5. **Mark small, world big** [observed in owner references, `visual-references.md` web section]. A compact mark over a rich image world reads as confident; a big logo reads as insecure.
+5. **Mark small, world big** [observed, `visual-references.md` web section]. A compact mark over a rich image world reads as confident; a big logo reads as insecure.

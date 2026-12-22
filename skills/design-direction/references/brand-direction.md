@@ -9,14 +9,14 @@ Write five lines before any visual thinking:
 2. **Audience.** One specific person.
 3. **Job.** What they must do or feel in the first three seconds.
 4. **Constraints.** Channels, print or screen, languages and scripts, licences, performance budgets.
-5. **Anti-goals.** Three things it must not look like (competitor cues, the owner's bans, current AI defaults).
+5. **Anti-goals.** Three things it must not look like (competitor cues, the user's bans, current AI defaults in `../../frontend/references/slop-rules.md`).
 
 Positioning in one sentence: for [audience], [brand] is the [category] that [difference] because [reason to believe]. If you cannot write the reason to believe, the visual idea will be decoration.
 
 ## 2. Find the obvious, then leave it
 
 1. Write the obvious idea first (the first picture the brief's keywords produce: chai gets awning and glass, fintech gets blue and a shield, AI gets a glowing orb). Label it OBVIOUS. It is a rejected baseline, not a candidate.
-2. Generate **three ideas from three different territories**. Useful territories:
+2. Generate **four ideas from different territories**. Useful territories:
 
 | Territory | Question | Example output |
 |---|---|---|
@@ -28,15 +28,25 @@ Positioning in one sentence: for [audience], [brand] is the [category] that [dif
 
 3. Each idea gets: a one-line name, the signature visual move (what you would screenshot), the type and colour implication, and the risk.
 4. Pick the one that passes the **swap test** (replace the brand name with a rival's and see how much must change; a lot is good), the **subject test** (a visual choice that exists only because of this subject), and the **squint test** (one thing still stands out).
-5. Say why the other two lost. Overdot's direction line ("a white rotunda on still water, set like a gallery catalogue") is the right size: one image plus one form of presentation.
+5. Say why the others lost. A good direction line is one image plus one form of presentation, for example "a harbour at 5am, set like a tide table".
 
-Calibration: AI output often falls into two opposite traps: (a) SaaS slop (cream + terracotta, near-black + purple/acid glow, generic cards) or (b) **defensive engineering grey** (washed `#EFF1F2` steel boxes, `JetBrains Mono` telemetry widgets in every section, coordinate headers, zero world imagery). Treat landing in either trap as a signal to redo step 2 from real visual world imagery.
+Calibration: output tends to fall into three traps: the warm SaaS look (cream,
+serif, terracotta), defensive engineering grey (steel boxes, mono telemetry in
+every section), and the studio kit (pale ground, smooth scroll, numbered rows,
+giant footer wordmark). Landing in any of them means redoing step 2 from the
+subject's real world.
 
 ## 2a. Match register to subject (Editorial vs Technical)
 
-For consumer, outdoors, athletic, culture, or consumer-app brands, write and lay out with **editorial calm** rather than B2B engineering telemetry:
-- Put evocative poetry or plain human speech in headings (`"Read the water before you enter it"`, `"Three levels. Always clear."`), keeping units and numbers (`1.2m @ 14s`, `06:00`) cleanly inside the live forecast UI.
-- Replace B2B comparison tables and SaaS feature grids with sensory proof: inline ink/halftone drawings, real coastal photography, dissolving sea/terrain bands, or a live phone/app UI bridging pricing.
+Decide how the brand talks before how it looks, and let layout follow:
+
+- **Feeling-led** (consumer, culture, food, sport): plain human headings, sensory
+  proof (photographs, drawings, the object), numbers kept inside the product UI.
+- **Evidence-led** (tools, infrastructure, finance, health): the claim, then the
+  proof next to it: real screens, tables, benchmarks, limits stated honestly.
+
+Most products sit between the two. Choose the mix from the audience, not from what
+the category usually does.
 
 ## 3. Moodboard with principles, not surfaces
 
@@ -61,7 +71,7 @@ Rules that make it useful:
 - Components reference tokens, never raw hex.
 - Put measured contrast in Colors and the reduced-motion twin in Motion.
 - Do's and Don'ts are project-specific. "Use whitespace well" is noise; "never put text outside the calm zone" is a rule.
-- Date decisions and keep an open-decisions list, as the Overdot file does.
+- Date decisions and keep an open-decisions list.
 - Code follows the file. When they disagree, change one on purpose.
 
 ## 6. Hand-off and critique
@@ -79,9 +89,11 @@ Give the `frontend` skill the DESIGN.md path and the mode. After the build, rend
 
 - **Run Wheeler's five phases in order** (research, strategy, identity, touchpoints, assets). Steps 1 and 2 above are phases 1 and 2; do not skip to visuals.
 - **Write the gut feeling** (Neumeier, The Brand Gap): one sentence on what the audience should feel. Then the three questions: who, what, why it matters. Rival-swappable answers fail.
-- **Write a tension, not adjectives** (Collins-style provocation): "calm machine", "field guide for money". Generate the three territories from the tension.
-- **Find the fact** (Pentagram practice): one concrete truth about the client (shape of the product, a place, a word in the name) that only this brand owns. The best of the three ideas usually grows from it.
+- **Write a tension, not adjectives** (Collins-style provocation): "calm machine", "field guide for money". Generate the territories from the tension.
+- **Find the fact** (Pentagram practice): one concrete truth about the client (shape of the product, a place, a word in the name) that only this brand owns. The best idea usually grows from it.
 - **Design a system, not a logo** (Wolff Olins, Collins): fix 2 or 3 constants (one face, one colour, one shape), define how the mark crops, moves and holds content, let imagery vary.
 - **Mark test** (Airey, Logo Design Love): legible at 16px, memorable after one look, drawable from memory, one idea. Sketch 50 roughs before refining 3.
 - **Touchpoint proof**: render the direction on hero, app icon, social card, email and one physical item before freezing.
-- **Owner's world rule** (from `visual-references.md` web section): choose the image world (painting, film photo, pixel scene, render) as part of the big idea; small mark and quiet UI float on it. Landing structure comes from `landing-anatomy.md`.
+- **An image world is one option:** painting, film photo, pixel scene or render can
+  carry the brand with a small mark and quiet UI on top. Type, an object or the
+  product itself can carry it too.

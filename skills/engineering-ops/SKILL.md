@@ -1,6 +1,6 @@
 ---
 name: engineering-ops
-description: Engineering team operations: incident response, production deploy checklists, tech-debt tracking, standups, documentation, PR code review playbooks, debugging triage, and system architecture notes.
+description: "Engineering team operations: incident response, production deploy checklists, tech-debt tracking, standups, documentation, PR code review playbooks, debugging triage, and system architecture notes."
 ---
 
 # Engineering Ops

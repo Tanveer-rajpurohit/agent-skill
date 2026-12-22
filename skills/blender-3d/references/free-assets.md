@@ -2,7 +2,7 @@
 
 Rule: use only assets whose licence allows commercial use. Record source, licence, author and URL for every asset in `<assets_dir>/LICENSES.md` (the fetch script writes it). Prefer CC0; CC-BY is fine with credit; anything NC, ND, "editorial" or "personal use" is out.
 
-## How the owner's fetch works (`D:\coding\claude\blender\scripts\fetch_assets.py`)
+## How the reference fetch works (`fetch_assets.py`)
 
 | Step | Evidence |
 |---|---|
@@ -34,7 +34,7 @@ python scripts/fetch_assets.py blender/assets --hdri kloofendal_48d_partly_cloud
   --texture white_plaster_rough_02:2k --texture marble_01 --model horse_statue_01:2k
 ```
 
-Not run by the skill author: response shapes were taken from the owner's working script (Poly Haven) and from ambientCG docs (verify `foundAssets[0].downloadFolders.default.downloadFiletypeCategories.zip.downloads[].attribute/downloadLink` on first use).
+Not run by the skill author: response shapes were taken from the reference working script (Poly Haven) and from ambientCG docs (verify `foundAssets[0].downloadFolders.default.downloadFiletypeCategories.zip.downloads[].attribute/downloadLink` on first use).
 
 ## Sources
 

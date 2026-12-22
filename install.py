@@ -144,18 +144,45 @@ def same_tree(a: Path, b: Path) -> bool:
 
 # ---- templates ----------------------------------------------------------------
 
+PROFILE_MARKER = "<!-- reference -->"
+
+
+class Profile:
+    """The part above the marker goes into every base prompt. The whole file is also
+    installed next to it, so agents can read the longer reference part on demand."""
+
+    def __init__(self, path: Path, text: str) -> None:
+        self.name = path.name
+        self.text = text
+        prompt, marker, _ = text.partition(PROFILE_MARKER)
+        self.prompt = prompt.strip()
+        self.has_reference = bool(marker)
+
+    def for_prompt(self, home: str) -> str:
+        if not self.has_reference:
+            return self.prompt
+        return (f"{self.prompt}\n\nMy design taste, past work and reference code paths are in\n"
+                f"`{home}/profiles/{self.name}`. Read it for UI direction, motion, shader or Blender\n"
+                "work. It is evidence of taste, not a spec to copy.")
+
+    def install(self, inst: Installer, home: Path) -> None:
+        if self.has_reference:
+            inst.write_text(home / "profiles" / self.name, self.text)
+
+
 def render(template: Path, profile: str) -> str:
     text = template.read_text(encoding="utf-8")
     text = text.replace("{{PROFILE}}", profile.strip())
     return text.replace("{{GEMINI_HOME}}", GEMINI_HOME.as_posix())
 
 
-def load_profile(path: Path) -> str:
+def load_profile(path: Path) -> Profile:
     text = path.read_text(encoding="utf-8")
-    if "{{" in text:
+    profile = Profile(path, text)
+    if "{{" in profile.prompt:
         sys.exit(f"{path} still has {{{{placeholders}}}}. Fill them in (or let your agent "
                  "interview you, see SETUP.md), then run again.")
-    return text
+    return profile
 
 
 # ---- skills ---------------------------------------------------------------------
@@ -265,9 +292,10 @@ def codex_mcp_block(name: str, spec: dict) -> str:
 
 # ---- per-agent installs -------------------------------------------------------------
 
-def install_antigravity(inst: Installer, profile: str, staged: Path | None,
+def install_antigravity(inst: Installer, profile: Profile, staged: Path | None,
                         servers: dict[str, dict] | None) -> None:
-    gemini_md = render(REPO / "base/antigravity/GEMINI.md", profile)
+    gemini_md = render(REPO / "base/antigravity/GEMINI.md", profile.for_prompt("~/.gemini"))
+    profile.install(inst, GEMINI_HOME)
     size = len(gemini_md.encode("utf-8"))
     if size > GEMINI_RULES_CAP_BYTES:
         inst.warnings.append(f"GEMINI.md is {size} bytes, over Antigravity's {GEMINI_RULES_CAP_BYTES}-byte "
@@ -320,10 +348,11 @@ def install_antigravity(inst: Installer, profile: str, staged: Path | None,
             inst.write_json(path, current)
 
 
-def install_codex(inst: Installer, profile: str, staged: Path | None,
+def install_codex(inst: Installer, profile: Profile, staged: Path | None,
                   servers: dict[str, dict] | None) -> None:
     codex = HOME / ".codex"
-    inst.write_text(codex / "AGENTS.md", render(REPO / "base/codex/AGENTS.md", profile))
+    inst.write_text(codex / "AGENTS.md", render(REPO / "base/codex/AGENTS.md", profile.for_prompt("~/.codex")))
+    profile.install(inst, codex)
     if staged:
         install_skills(inst, staged, [codex / "skills"])
     if servers:
@@ -350,10 +379,11 @@ def install_codex(inst: Installer, profile: str, staged: Path | None,
             inst.warnings.append(f"Codex already had MCP servers {skipped}; left them unchanged")
 
 
-def install_claude(inst: Installer, profile: str, staged: Path | None,
+def install_claude(inst: Installer, profile: Profile, staged: Path | None,
                    servers: dict[str, dict] | None) -> None:
     claude_home = HOME / ".claude"
-    inst.write_text(claude_home / "CLAUDE.md", render(REPO / "base/claude/CLAUDE.md", profile))
+    inst.write_text(claude_home / "CLAUDE.md", render(REPO / "base/claude/CLAUDE.md", profile.for_prompt("~/.claude")))
+    profile.install(inst, claude_home)
     if staged:
         install_skills(inst, staged, [claude_home / "skills"])
     if servers:

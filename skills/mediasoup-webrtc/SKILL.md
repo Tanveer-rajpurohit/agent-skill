@@ -6,13 +6,13 @@ description: >
   "transport", "producer", "consumer", "room management", "real-time
   media", "screen share", "500 concurrent streams", "media server",
   "webrtc signaling", "DTLS", "ICE", "RTP", "codec". Based on
-  Tanveer's production CoNestify SFU achieving <200ms latency at 500+
+  a production SFU achieving <200ms latency at 500+
   concurrent streams.
 ---
 
 # MediaSoup / WebRTC Skill
 
-Based on Tanveer's production guide + CoNestify experience:
+Based on a production deployment:
 custom WebRTC SFU, 500+ concurrent streams, sub-200ms latency,
 60% faster than P2P mesh by eliminating O(n²) bandwidth scaling.
 

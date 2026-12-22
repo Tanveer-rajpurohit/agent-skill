@@ -1,13 +1,13 @@
 # Tokens and values
 
-Every number here is a default. Deviate only with a stated reason.
+Starting points that feel right in most interfaces. Tune by watching the result; the brand may want slower, sharper or none.
 
 ## Easing curves
 
 | Token | Value | Use | GSAP near-equivalent |
 |---|---|---|---|
 | `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Enters, UI responses, default | `power3.out`, `expo.out` (stronger) |
-| `--ease-out-quint` | `cubic-bezier(0.22, 1, 0.36, 1)` | Softer enters, text, Overdot house curve | `power4.out` |
+| `--ease-out-quint` | `cubic-bezier(0.22, 1, 0.36, 1)` | Softer enters, text | `power4.out` |
 | `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Elements moving on screen, Flip, morphs | `power3.inOut` |
 | `--ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Sheets and drawers (Ionic, Vaul) | `CustomEase` with same points |
 | `ease` | built-in | Hover color only | `power1.inOut` |
@@ -17,7 +17,7 @@ Rules:
 - Never `ease-in` on an enter or on anything the user is watching start. It
   delays the first frames, which are the ones that read as "responsive".
 - `power2.in` / `power3.in` are fine for exits and for objects falling into a
-  target (the owner's trash throw).
+  target (a card thrown into a bin).
 - Built-in CSS `ease-out` is too weak for UI; use the token.
 - Find stronger curves at https://easing.dev or https://easings.co, do not hand-roll.
 
@@ -48,7 +48,7 @@ to delete) is slow, the system response is fast.
 | Drag lift | 1.02 to 1.04 |
 | Enter offset | 8 to 16px, or `yPercent: 100` inside an overflow mask for text lines |
 | Stagger | 30 to 80ms per item; cap total near 400ms (use `stagger: { amount: 0.4 }` for long lists) |
-| Text char stagger | 15 to 30ms (owner uses 0.025s) |
+| Text char stagger | 15 to 30ms (0.025s is a good start) |
 | Blur bridge on crossfade | 2 to 4px, never above 20px (Safari cost) |
 
 ## Springs
@@ -101,6 +101,6 @@ For GSAP, register the exact curve once if parity matters:
 |---|---|
 | Translate/scale enter | opacity only, 150 to 200ms |
 | Parallax, scrub movement | static, or opacity crossfade between states |
-| Page gate / wipe | 200ms fade (Overdot rule) |
+| Page gate / wipe | 200ms fade  |
 | Autoplay loop | paused, with a play control |
 | Spring bounce | `bounce: 0` |

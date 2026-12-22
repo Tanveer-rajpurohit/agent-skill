@@ -1,7 +1,7 @@
 ---
 name: go-backend
 description: >
-  Write idiomatic, production Go backend services matching Tanveer's exact stack:
+  Write idiomatic, production Go backend services on this stack:
   chi, pgx/v5 + pgxpool, sqlc, golang-migrate, JWT auth (golang-jwt/jwt/v5,
   bcrypt), rate limiting (golang.org/x/time/rate), S3 uploads (aws-sdk-go-v2),
   Redis (go-redis/v9), asynq workers, gorilla/websocket, gRPC, cobra CLIs,
@@ -9,7 +9,7 @@ description: >
   on Go handlers, chi routes, sqlc queries, JWT middleware, asynq, or Go reviews.
 ---
 
-# Go Backend Skill (Tanveer's Stack)
+# Go Backend Skill
 
 Stack: **chi + pgx/v5 + sqlc + golang-migrate + golang-jwt + bcrypt + x/time/rate + aws-sdk-go-v2 + go-redis/v9 + asynq + gorilla/websocket + grpc-go + cobra + air + slog**.
 
@@ -38,7 +38,7 @@ Stack: **chi + pgx/v5 + sqlc + golang-migrate + golang-jwt + bcrypt + x/time/rat
 
 Bootstrap:
 ```bash
-go mod init github.com/Tanveer-rajpurohit/<project-name>
+go mod init github.com/<owner>/<project-name>
 go get github.com/go-chi/chi/v5 github.com/go-chi/cors github.com/joho/godotenv github.com/jackc/pgx/v5 github.com/golang-jwt/jwt/v5 golang.org/x/crypto
 go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
 go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
@@ -59,9 +59,9 @@ import (
     "syscall"
     "time"
 
-    "github.com/Tanveer-rajpurohit/<project>/internal/config"
-    "github.com/Tanveer-rajpurohit/<project>/internal/db"
-    "github.com/Tanveer-rajpurohit/<project>/internal/routes"
+    "github.com/<owner>/<project>/internal/config"
+    "github.com/<owner>/<project>/internal/db"
+    "github.com/<owner>/<project>/internal/routes"
     "github.com/go-chi/chi/v5"
     "github.com/go-chi/cors"
     "github.com/joho/godotenv"

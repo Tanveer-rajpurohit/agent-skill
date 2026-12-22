@@ -42,9 +42,7 @@ Rules:
 - Support: same-document in Chromium, Safari 18, Firefox 144; cross-document
   in Chromium 126+ and Safari 18.2. Treat as progressive enhancement.
 
-## GSAP Flip (owner pattern)
-
-`D:\coding\Web.Dev\learn\GSAP\gsap-mastery\src\projects\07-flip-gallery\FlipGallery.tsx`:
+## GSAP Flip
 
 ```ts
 Flip.killFlipsOf("[data-flip-id]");
@@ -65,9 +63,8 @@ Notes: kill running flips before capturing, clear props after, use
 enter/leave with 0.96 per the audit rules. In React, capture state before the
 `setState` and run `Flip.from` in `useLayoutEffect` keyed on the change.
 
-## Custom gate (Overdot pattern)
+## Custom gate
 
-From `D:\coding\claude\DESIGN.md` section 10.4:
 1. The overlay (canvas or div) lives in the root layout so it survives navigation.
 2. A `GateLink` intercepts the click, plays the cover, then `router.push`.
 3. The next page clears the cover once it has painted (wait for its ready signal, not a timer).

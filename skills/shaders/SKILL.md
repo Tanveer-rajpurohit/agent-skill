@@ -5,8 +5,9 @@ description: Use when writing GLSL or WGSL shaders, WebGL or WebGPU code, three.
 
 # Shaders
 
-Shader work for the web, written to the owner's patterns. Load one reference
-at a time:
+Shader work for the web. Effects listed here are options; a shader needs a
+reason from the subject, and CSS or no effect is often the better answer. Load
+one reference at a time:
 
 | Need | Read |
 |---|---|
@@ -27,14 +28,14 @@ Is the effect static or a simple loop on one element?
    ├─ coarse grid (< ~5k cells), text glyphs, no blur ─> canvas2d
    │    (ASCII drawn with fillText from a pre-sampled small buffer)
    └─ full-res per-pixel, blur, noise, feedback, 3D
-      ├─ one fullscreen quad, no scene ─> raw WebGL2 (owner: CaseMediaCanvas)
-      ├─ meshes, camera, lights, React app ─> R3F + drei (owner: comic/reference)
+      ├─ one fullscreen quad, no scene ─> raw WebGL2
+      ├─ meshes, camera, lights, React app ─> R3F + drei
       └─ compute, huge particle counts, storage buffers
            ─> three WebGPURenderer + TSL, WebGL2 fallback is automatic
 ```
 
 Pick the lowest rung that holds. A CSS blur with a conic gradient covers most
-"iridescent glow card" looks (reference 173001/173007) without a canvas.
+"iridescent glow card" looks without a canvas.
 
 ## Hard rules
 
@@ -45,7 +46,7 @@ Pick the lowest rung that holds. A CSS blur with a conic gradient covers most
    `saveData`, and low GPU tier, then `import()`s the shader module. No three.js
    in the main bundle for a decorative effect.
 3. **DPR cap.** `Math.min(devicePixelRatio, 2)` hard ceiling; 1.5 for
-   fullscreen fragment-heavy passes, 1.0 on low tier. Owner uses 1.35 / 1.5.
+   fullscreen fragment-heavy passes, 1.0 on low tier. 1.35 to 1.5 is a good working range.
 4. **Pause when unseen.** IntersectionObserver plus `visibilitychange` stop the
    rAF loop (R3F: `frameloop="demand"` or `"never"`). Unmount offscreen canvases
    that hold big textures.
@@ -63,41 +64,31 @@ Pick the lowest rung that holds. A CSS blur with a conic gradient covers most
 10. Slop rules from the `frontend` skill apply: no purple-to-blue blends, no grain
     everywhere, no cursor glow follower unless asked.
 
-## Owner patterns (with evidence)
+## Working patterns
 
 - **Everything is a mask 0..1** mixing A to B: ink wave from click distance vs
   noisy radius, trails from ping-pong textures, halftone from cell distance vs
-  tone radius. `D:\coding\Web.Dev\learn\shaders\comic\PLAN.md`.
-- **GSAP animates numbers, numbers are uniforms.** `comic/reference/src/gl/SharedUniforms.tsx`, `wave.ts`.
-- **Shader chunks as TS template strings** tagged `/* glsl */`:
-  `comic/reference/src/shaders/chunks/{noise,halftone,inkWave,trail,filters,color}.ts`,
-  `D:\coding\claude\src\world\shaders\{noise,reveal,posters}.ts`.
-- **Ping-pong feedback for pointer trails** with segment distance, exp decay,
-  speed clamp: `comic/reference/src/gl/trailSim.ts`,
-  `claude/src/components/CaseMediaCanvas.tsx` (FLOW_SIZE 256, FADE_RATE 1.9).
-- **GPU tier helpers** `isMobileOrTablet`, `isIntegratedOrLowGpu`,
-  `isFirefoxBrowser`: `claude/src/world/gpuTier.ts`; used to pick DPR in
-  `claude/src/estate/EstateExperience.tsx` (`dpr={[min, max]}`).
-- **Lazy single-variant compile** to avoid ANGLE/D3D11 stalls:
-  header comment in `CaseMediaCanvas.tsx`.
-- **Fixed overlay canvas** `aria-hidden`, `pointer-events-none fixed inset-0`:
-  `CaseMediaCanvas.tsx:1012`, `WriteInCanvas.tsx:373`.
-- **Reduced motion check** via `matchMedia` before starting loops:
-  `MenuPortalCanvas.tsx:182`, `CaseMediaCanvas.tsx:548`.
-- **Filters** Grey, Manga, Ink (Sobel), CMYK screen angles:
-  `comic/docs/phases/07-filters.md`. Production checklist:
-  `comic/docs/phases/08-production.md`.
-- **Stack** Vite or Next, React 19, R3F 9, three 0.186, GSAP + `@gsap/react`,
-  Tailwind 4, pnpm.
+  tone radius.
+- **GSAP animates numbers, numbers are uniforms.** One shared uniforms object.
+- **Shader chunks as TS template strings** tagged `/* glsl */`: noise, halftone,
+  trail, filters, color.
+- **Ping-pong feedback for pointer trails** with segment distance, exponential
+  decay and a speed clamp; a 256px flow buffer is enough.
+- **GPU tier helpers** (mobile, integrated or low GPU, Firefox) pick the DPR range
+  and drop quality before refusing.
+- **Lazy single-variant compile** avoids ANGLE/D3D11 stalls.
+- **Fixed overlay canvas:** `aria-hidden`, `pointer-events-none fixed inset-0`.
+- **Reduced motion** checked with `matchMedia` before any loop starts.
 
-## Effects the owner likes (reference screenshots)
+## Effect options
 
-- ASCII/glyph glitch over a blurred photo, with horizontal smeared slices
-  (172956): glyph grid + row-band displacement, see image-effects.md.
-- Halftone particle figures (173013): image luminance drives dot radius.
-- Iridescent blurred glow cards (173001, 173007): conic/palette gradient,
+One per project, tied to the subject (print, signal, archive, glass, heat).
+
+- ASCII/glyph glitch over a blurred photo, with horizontal smeared slices: glyph grid + row-band displacement, see image-effects.md.
+- Halftone particle figures: image luminance drives dot radius.
+- Iridescent blurred glow cards: conic/palette gradient,
   heavy blur, slow hue drift.
-- Dithered motion-blurred photo (172946): ordered Bayer dither + directional blur.
+- Dithered motion-blurred photo: ordered Bayer dither + directional blur.
 
 ## Workflow
 

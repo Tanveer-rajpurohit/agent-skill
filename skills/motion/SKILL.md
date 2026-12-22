@@ -16,8 +16,12 @@ description: >
 The judgment layer for motion. It answers whether to animate, with what tool,
 at what values, and whether the result passes. API detail for GSAP lives in the
 `gsap` skill (`../gsap/SKILL.md`); load it once the tool is GSAP.
-The 20 slop rules in the `frontend` skill still win (no fade-in on every section, no
-cursor-following glow, no opacity-fade hover buttons).
+The slop rules (`../frontend/references/slop-rules.md`) still win.
+
+**Nothing here is a default effect.** Patterns are options, and "no animation" is
+one of them. Product UI gets feedback and state changes only. A landing page gets
+the one motion idea recorded in its `DESIGN.md`. A smooth-scroll library, parallax
+or a pinned scene needs a reason specific to that page.
 
 ## 0. Three questions before any code
 
@@ -73,7 +77,7 @@ Motion. Full table, GSAP ease equivalents and spring maths:
 ```css
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* enter, most UI */
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* softer; Overdot default */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* softer */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* on-screen moves, Flip */
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* sheets, drawers */
   --dur-press: 120ms;   /* :active, toggles */
@@ -116,36 +120,31 @@ one table. Full method, grep list and verdict format: `references/audit.md`.
 | 14 | Scroll | No scroll-jacking of native wheel unless the page is an experience; `ScrollTrigger.refresh()` after fonts/images; pins tested on mobile |
 | 15 | Frame budget | 60fps in a 4x CPU throttle trace; no layout thrash per frame; React state set at most every ~6 frames |
 
-## 4. The owner's patterns (from his own work)
+## 4. Pattern options
 
-Use these as the house style; they are proven in his projects.
+Worked patterns with values known to feel right. Use at most one or two on a
+page, only when section 0 says the motion has a job.
 
-| Pattern | What he does | Evidence |
+| Pattern | Values | Fits when |
 |---|---|---|
-| Loader that waits for real assets | Progress tween to 92 on `power1.inOut`, `Promise.all` of images, `document.fonts.ready` and a 1150ms floor, then finish to 100 in 0.32s and exit | `D:\coding\Web.Dev\learn\GSAP\gsap-mastery\src\projects\05-scroll-storytelling\ScrollStorytelling.tsx:45-109` |
-| Char reveal with depth | `yPercent: 115, rotateX: -70` to 0, `power4.out`, 0.72s, stagger 0.025; exit reverses `from: "end"` with `power3.in`; parent `perspective: 900` | same file `:59-71`, `:115-121`, `:180` |
-| Curtain exit, overlap handoff | Loader lifts `yPercent: -108, xPercent: 12, rotation: 1.2` on `power4.inOut` while content fades in from `scale: 1.015` at `0.42` | same file `:130-143` |
-| Cancel-safe async timelines | `cancelled` flag, cleared timer, kill every tween in cleanup | same file `:147-153` |
-| Custom wheel storytelling | `Observer` on wheel/touch/pointer feeding an offset (`deltaY * 0.002`) instead of native scroll | `...\components\05\Spiral.tsx:51-60` |
-| Velocity tilt on drag | `InertiaPlugin.getVelocity(x) * 0.003` clamped to +-4deg through `gsap.quickTo(rotation, 0.15s)` | `...\06-draggable-inertia\DraggableInertia.tsx:31,52-61` |
-| Physical drag feel | `edgeResistance: 0.55`, `inertia: true`, 10px snap, lift `scale: 1.03` on press, settle `back.out(1.5)` on release, z-index raise | same file `:33-50` |
-| Drop target with juice | `hitTest(".trash-icon", "50%")`, center-delta maths to fly into the target, target pops with `elastic.out(1.2, 0.4)` | same file `:72-114` |
-| Pointer follower | `quickTo(x/y, 0.14s, "power3")`; shortest-arc angle unwrapping; rotation 0.45s when slow, 0.25s when fast | `...\08-aerial-physics\Physics2d.tsx:205-247` |
-| Canvas particles on gsap.ticker | Particles with `vx/vy`, radius easing `+= (max - r) * 0.04`, alpha decay, reverse splice; sub-stepped emission (max 8) so fast moves leave no gaps; HUD state throttled to every 6th frame | same file `:126-160`, `:262-310` |
-| Flip gallery | `Flip.killFlipsOf`, `clearProps`, `getState`, `Flip.from` with `power2.inOut`/`power3.inOut`, onEnter/onLeave fades | `...\07-flip-gallery\FlipGallery.tsx:23-126` |
-| Portfolio-v3 `SmoothScrollProvider` | `Lenis` (`duration: 1.25`, `wheelMultiplier: 0.9`, `touchMultiplier: 1.4`) synced via `gsap.ticker`, `lagSmoothing(0)`, pathname scroll reset + `ScrollTrigger.refresh()` on rAF, `prefers-reduced-motion` early return | `portfolio-v3\src\components\providers\SmoothScrollProvider.tsx:24-105` |
-| Portfolio-v3 `ParallaxRevealImage` & `RollingText` | `clipPath` unfold (`inset(100% 0 0 0)` -> `inset(0%)`) + inner image `scale(1.15)->1` + scrubbed `yPercent` parallax; pinned `22vw` watermark; twin-span `RollingText` slot hover (`300ms` quint out) | `...\work\ParallaxRevealImage.tsx:31-125`; `...\ui\RollingText.tsx`; `...\home\WorkSection.tsx` |
-| Overdot production tokens | `--ease-out-quint`, 150ms hover/press, 300ms text, global reduced-motion clamp, Lenis `lerp: 0.055` driven by gsap.ticker | `D:\coding\claude\src\app\globals.css:30,109-113,226`; `src\components\usePageLenis.ts:39-45`; `DESIGN.md` section 9 |
-| Overdot page gate | Cover, `router.push`, clear after paint; whole move under 1.6s; reduced motion is a 200ms fade; back/forward plays only the clearing half | `D:\coding\claude\DESIGN.md` section 10.4 |
+| Loader that waits for real assets | Tween to 92 on `power1.inOut`; `Promise.all` of images, `document.fonts.ready` and a floor of about 1s; finish to 100 in 0.32s | Heavy media that would otherwise pop in |
+| Character reveal with depth | `yPercent: 115, rotateX: -70` to 0, `power4.out`, 0.72s, stagger 0.025, parent `perspective: 900` | One headline, once |
+| Overlapped exit and enter | Old view leaves on `power4.inOut` while the new one enters at 0.42s from `scale: 1.015` | Loader to page, page to page |
+| Velocity tilt on drag | `InertiaPlugin.getVelocity(x) * 0.003`, clamped to 4deg, through `quickTo(rotation, 0.15)` | Physical objects people throw |
+| Drag feel | `edgeResistance: 0.55`, inertia, 10px snap, lift `scale: 1.03`, settle `back.out(1.5)` | Boards, cards, configurators |
+| Pointer-follow object | `quickTo(x/y, 0.14, "power3")`, shortest-arc angle | The object is the interaction, never decoration |
+| Flip layout change | `Flip.killFlipsOf`, `getState`, `Flip.from` with `power2.inOut` | Filter, reorder, expand |
+| Image unfold | `clipPath` inset to 0, inner `scale(1.15)` to 1, 0.9s | One image that deserves an entrance |
+| Rolling label | Twin spans shifted 100% in 300ms, quint out | A single playful control |
+| Page gate | Cover, route change, clear after paint, under 1.6s in total; 200ms fade when reduced | Portfolio or story sites |
 
-Gaps to fix when reusing his gsap-mastery code (not in Overdot):
-- No `prefers-reduced-motion` anywhere in gsap-mastery; wrap in `gsap.matchMedia()`.
-- `Physics2d.tsx:255-313` adds a ticker callback on every pointermove and the
-  returned cleanup is discarded, so callbacks pile up. Register one ticker in
-  the effect and read the latest pointer from a ref.
-- Trash exit uses `scale: 0`; prefer `scale: 0.2` plus opacity for the same read.
-- Nav buttons fade opacity for state (`ScrollStorytelling.tsx:162-178`), which
-  is slop rule 17 territory for hover; use a color or underline change.
+Rules that apply to all of them:
+
+- Wrap in `gsap.matchMedia()` with a reduced-motion branch.
+- Async timelines need a `cancelled` flag and a kill on cleanup.
+- Register one ticker callback per effect and read the latest pointer from a ref;
+  adding one per pointer event leaks.
+- Exit to `scale: 0.2` plus opacity, not `scale: 0`.
 
 ## 5. Workflow
 

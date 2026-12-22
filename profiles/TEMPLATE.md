@@ -24,3 +24,11 @@ work."}}
 | Package management | {{e.g. pnpm only}} |
 | Cloud/infra | {{e.g. Vercel, AWS, Docker}} |
 | CI/CD | {{e.g. GitHub Actions}} |
+
+<!-- reference -->
+
+Optional. Everything below the marker stays out of the base prompt. The installer
+puts this file in the agent's `profiles/` folder and agents read it for UI,
+motion, shader or 3D work. Use it for design taste, past projects and local paths
+to code worth copying from. Write it as evidence, not rules. Delete from the
+marker down if you do not need it.

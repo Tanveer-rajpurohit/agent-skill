@@ -4,7 +4,7 @@
 
 | Need | Engine | Why |
 |---|---|---|
-| Product and packaging hero, archviz stills | Cycles | correct glossy reflections, GI, glass; deterministic; owner uses it |
+| Product and packaging hero, archviz stills | Cycles | correct glossy reflections, GI, glass; deterministic; reference uses it |
 | Fast previews, turntables, many variants | EEVEE | seconds per frame; screen-space limits on reflections |
 | Headless on a machine with no GPU | Cycles CPU | EEVEE needs an OpenGL context; background mode may fail on some servers |
 
@@ -27,7 +27,7 @@ c.caustics_reflective = c.caustics_refractive = False   # kills fireflies
 c.sample_clamp_indirect = 10.0      # tame fireflies from small bright lights
 ```
 
-GPU in background: enable devices via `bpy.context.preferences.addons["cycles"].preferences` (`compute_device_type = "CUDA"|"OPTIX"|"HIP"|"METAL"`, `get_devices()`, set `device.use = True`). With `--factory-startup` prefs are reset, so set it in the script. Owner used defaults (CPU path): 96 samples at 1600x900 for previews.
+GPU in background: enable devices via `bpy.context.preferences.addons["cycles"].preferences` (`compute_device_type = "CUDA"|"OPTIX"|"HIP"|"METAL"`, `get_devices()`, set `device.use = True`). With `--factory-startup` prefs are reset, so set it in the script. The reference used defaults (CPU path): 96 samples at 1600x900 for previews.
 
 Fireflies: clamp indirect, widen small lights (bigger `size`), raise roughness floor, more samples, not higher exposure.
 
@@ -44,7 +44,7 @@ s.display_settings.display_device = "sRGB"
 
 | Transform | Use |
 |---|---|
-| AgX | default in 4.x; photoreal, softer highlights; desaturates extreme colours. Owner used `AgX` + a Punchy look (4.x name `"AgX - Punchy"`; renamed in 5.0, probe `bpy.types.ColorManagedViewSettings.bl_rna.properties["look"].enum_items.keys()`) |
+| AgX | default in 4.x; photoreal, softer highlights; desaturates extreme colours. The reference used `AgX` + a Punchy look (4.x name `"AgX - Punchy"`; renamed in 5.0, probe `bpy.types.ColorManagedViewSettings.bl_rna.properties["look"].enum_items.keys()`) |
 | Filmic | older default (3.x), still available in 4.x |
 | Standard | exact brand colours, flat product on white, UI-style output |
 
@@ -56,7 +56,7 @@ Set image output: `s.render.image_settings.file_format = "PNG"`, `color_mode = "
 
 ## glTF export for the web (three.js, R3F)
 
-Owner's exact call (`build_world.py:1065-1071`), keep as a base:
+Reference exact call (`build_world.py:1065-1071`), keep as a base:
 
 ```python
 bpy.ops.export_scene.gltf(
@@ -81,17 +81,17 @@ bpy.ops.export_scene.gltf(
 | Item | Target |
 |---|---|
 | Triangles (unique meshes) | print before export (`triangle_count`); hero product 50k to 150k, full scenes under 1M for desktop, far less for mobile |
-| Textures | 1k default, 2k hero only; roughness maps at 1k (owner downscales: `build_world.py:202-206`); normal 1k to 2k |
-| File size | product GLB < 2 MB, scene GLB under about 10 MB; owner reports size after export |
+| Textures | 1k default, 2k hero only; roughness maps at 1k (reference downscales: `build_world.py:202-206`); normal 1k to 2k |
+| File size | product GLB < 2 MB, scene GLB under about 10 MB; reference reports size after export |
 | Draw calls | few materials (merge by role), instance repeated objects (shared mesh data exports once) |
 | Hidden geometry | delete cutters, backfaces never seen, bevel segments beyond need |
 | Texture count | pack ARM, drop unused channels |
 
-Measure after: `gltf-transform inspect model.glb` (`npx @gltf-transform/cli`), and optionally `gltf-transform optimize in.glb out.glb --compress draco --texture-compress webp`. Use pnpm dlx in the owner's repos. Do not double-compress a file Blender already Draco-compressed.
+Measure after: `gltf-transform inspect model.glb` (`npx @gltf-transform/cli`), and optionally `gltf-transform optimize in.glb out.glb --compress draco --texture-compress webp`. Do not double-compress a file Blender already Draco-compressed.
 
 ## HDRI for runtime
 
-Owner bakes a 2k source down to 1024x512 RGBE with OpenCV `INTER_AREA` (`scripts/bake_skies.py`): keeps unclipped HDR, quarter of the pixels, serves as both lighting and sky. Load in three.js with `RGBELoader`.
+The reference bakes a 2k source down to 1024x512 RGBE with OpenCV `INTER_AREA` (`scripts/bake_skies.py`): keeps unclipped HDR, quarter of the pixels, serves as both lighting and sky. Load in three.js with `RGBELoader`.
 
 ## Baking (when GLB must carry lighting or procedurals)
 
@@ -112,6 +112,6 @@ Needs a non-overlapping UV layout (`bpy.ops.uv.smart_project(angle_limit=math.ra
 
 - Boolean EXACT on dense meshes is slow; cut once, then apply. Fewer segments on cutters.
 - `bpy.ops` in loops is slow; use bmesh and data API for thousands of parts.
-- Instances share mesh data: owner scatter of boulders, chairs, trees.
+- Instances share mesh data: reference scatter of boulders, chairs, trees.
 - `scene.cycles.use_denoising` and adaptive sampling cut final times by half or more.
 - Print timings with `time.perf_counter()` around slow stages.

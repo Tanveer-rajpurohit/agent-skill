@@ -1,26 +1,26 @@
 ---
 name: blender-3d
-description: Use when working with Blender or bpy: building a 3D scene or model from Python in headless mode (blender -b -P), product and packaging mockups (box, can, pouch with a PNG label), photoreal renders, archviz interiors and exteriors, lighting/HDRI/camera setup, Poly Haven assets, or glTF/GLB export for three.js and React Three Fiber. Also for replacing flat SVG mockups with rendered ones.
+description: "Use when working with Blender or bpy: building a 3D scene or model from Python in headless mode (blender -b -P), product and packaging mockups (box, can, pouch with a PNG label), photoreal renders, archviz interiors and exteriors, lighting/HDRI/camera setup, Poly Haven assets, or glTF/GLB export for three.js and React Three Fiber. Also for replacing flat SVG mockups with rendered ones."
 ---
 
 # blender-3d
 
-Build Blender scenes as small, re-runnable Python scripts driven from the CLI, never by clicking. Written from the owner's real pipeline (`D:\coding\claude\blender\scripts\`), plus Blender manual/API guidance.
+Build Blender scenes as small, re-runnable Python scripts driven from the CLI, never by clicking. Written from a real production pipeline plus Blender manual/API guidance. File and line citations (`build_world.py`, `build_interior.py`, `build_outside.py`, `fetch_assets.py`, `bake_skies.py`) point to that pipeline's **reference scripts**. They are not bundled; if the user's profile file gives their path, open them, otherwise the described value is enough. Palettes, lighting and camera values are starting points to judge by eye.
 
 ## Version assumption
 
-Owner's scripts target Blender 4.x (Principled BSDF 4.0+ socket names, `AgX`, Draco and WEBP glTF export). **API details move between releases. Check against the installed version before relying on any name**: run `blender --version`, then probe enums at runtime (see `references/pitfalls.md`). Known drift: the EEVEE engine id is `BLENDER_EEVEE_NEXT` in 4.2 to 4.5 and `BLENDER_EEVEE` in 5.0+; AgX look names changed in 5.0. Prefer Cycles for anything that must be deterministic across versions.
+Reference scripts target Blender 4.x (Principled BSDF 4.0+ socket names, `AgX`, Draco and WEBP glTF export). **API details move between releases. Check against the installed version before relying on any name**: run `blender --version`, then probe enums at runtime (see `references/pitfalls.md`). Known drift: the EEVEE engine id is `BLENDER_EEVEE_NEXT` in 4.2 to 4.5 and `BLENDER_EEVEE` in 5.0+; AgX look names changed in 5.0. Prefer Cycles for anything that must be deterministic across versions.
 
 ## Workflow
 
 1. **Brief.** Output kind (still render, GLB for web, both), camera framing and aspect, real-world size in metres, palette/brand colours, licence limits on assets. Ask only what changes the work.
 2. **Script plan.** List the pieces: materials, geometry builders, lights, camera, output. One builder function per object. Decide anchors the web will need (empties named `ANCHOR_k`).
-3. **Build in small script files.** Start from `scripts/scene_skeleton.py`. Split into `fetch_assets.py` (downloads), `build_<thing>.py` (geometry plus export), optional `render_<thing>.py`. Reuse helpers by copying the skeleton, or `exec` a shared file (owner does this in `build_interior.py:21-22`, `build_outside.py:17-18`, with a `--no-main` guard).
+3. **Build in small script files.** Start from `scripts/scene_skeleton.py`. Split into `fetch_assets.py` (downloads), `build_<thing>.py` (geometry plus export), optional `render_<thing>.py`. Reuse helpers by copying the skeleton, or `exec` a shared file (reference does this in `build_interior.py:21-22`, `build_outside.py:17-18`, with a `--no-main` guard).
 4. **Preview.** Run at low res and few samples (`--preview`: 640 px, 32 samples, denoise on). Look at the PNG. Do not judge from the first noisy frame.
 5. **Refine.** Change one thing per iteration (lights, then materials, then camera). Keep the preview args identical so frames compare.
 6. **Final.** Full res, 256+ samples (or adaptive), then optimise and export GLB if the web needs it. Report triangle count, file sizes, and what was not verified.
 
-Run form (from the owner's scripts, all use `--factory-startup` so user prefs and add-ons never change results):
+Run form (from the reference scripts, all use `--factory-startup` so user prefs and add-ons never change results):
 
 ```
 blender -b --factory-startup -P blender/scripts/build_x.py -- <repo_root> [--render] [--views=a,b]
@@ -28,7 +28,7 @@ blender -b --factory-startup -P blender/scripts/build_x.py -- <repo_root> [--ren
 
 Args after `--` are parsed from `sys.argv` (`build_world.py:23-25`). Blender's own flag parser ignores them.
 
-## Conventions taken from the owner's scripts
+## Conventions taken from the reference scripts
 
 | Convention | Evidence |
 |---|---|
@@ -62,7 +62,7 @@ Args after `--` are parsed from `sys.argv` (`build_world.py:23-25`). Blender's o
 7. **Fail loudly.** Check that asset files exist; raise `SystemExit` with the missing path. Do not silently fall back.
 8. **Never launch a long render without a preview pass first.** Cap samples and resolution until the frame looks right.
 9. **Licences.** Only assets whose licence allows commercial use (CC0 first, CC-BY with credit; never NC, ND or editorial). Every asset gets a row (source, licence, author, URL) in `<assets>/LICENSES.md`; `scripts/fetch_assets.py` writes it, add hand-downloaded ones yourself. Tokens (Sketchfab, BlenderKit) come from env vars, never code.
-10. **Start archviz from a recipe.** Interiors and exteriors begin from the owner's proven setup in `references/recipes-interior-exterior.md`, then change one thing at a time.
+10. **Start archviz from a recipe.** Interiors and exteriors begin from the reference proven setup in `references/recipes-interior-exterior.md`, then change one thing at a time.
 11. **Verify what you ran.** If Blender was not run, say so. Do not claim a render looks right unseen.
 
 ## Route to references
@@ -74,7 +74,7 @@ Args after `--` are parsed from `sys.argv` (`build_world.py:23-25`). Blender's o
 | Principled BSDF 4.x, textures, bevels, roughness variation, imperfections | `references/materials.md` |
 | Box, can, pouch with a label from a PNG, photoreal look, replace flat SVG mockups | `references/packaging-mockups.md` |
 | Cycles vs EEVEE, denoise, colour management, glTF export, Draco/meshopt, texture sizes, baking | `references/render-export.md` |
-| Version drift, operator context errors, headless gotchas, owner's lessons | `references/pitfalls.md` |
+| Version drift, operator context errors, headless gotchas, reference lessons | `references/pitfalls.md` |
 | Archviz interior or exterior: structure, lighting, materials, camera, render (worked recipes with file:line) | `references/recipes-interior-exterior.md` |
 | Free real assets: Poly Haven, ambientCG, Kenney, Quaternius, Smithsonian, NASA, Sketchfab, BlenderKit; licences, APIs, credits file | `references/free-assets.md` (code in `scripts/fetch_assets.py`) |
 | Blender manual/API links | `references/sources.md` |

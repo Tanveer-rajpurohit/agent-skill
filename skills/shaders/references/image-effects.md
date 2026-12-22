@@ -30,7 +30,7 @@ uv.x = mix(uv.x, floor(uv.x*120.)/120., on); // stretched columns
 ```
 Composite ASCII only where a second mask is on, over a blurred photo.
 
-## Halftone (rotated grid, owner phase 02)
+## Halftone (rotated grid)
 ```glsl
 float halftone(vec2 px, float tone, float cell, float ang){
   mat2 R = mat2(cos(ang),-sin(ang),sin(ang),cos(ang));

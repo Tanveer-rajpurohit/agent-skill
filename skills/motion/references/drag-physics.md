@@ -14,9 +14,7 @@
 - **Interruptible**: grabbing a thrown object stops it where it is.
 - Momentum and bounce are fine here; this is where springs earn their place.
 
-## GSAP Draggable + Inertia (owner pattern)
-
-From `D:\coding\Web.Dev\learn\GSAP\gsap-mastery\src\projects\06-draggable-inertia\DraggableInertia.tsx`:
+## GSAP Draggable + Inertia
 
 ```ts
 gsap.registerPlugin(useGSAP, Draggable, InertiaPlugin);
@@ -63,7 +61,7 @@ updates cost no allocations; the clamp stops wild spins on fast throws;
 
 ### Drop target
 
-Owner's `onDragEnd`: `this.hitTest(".trash-icon", "50%")`, then compute the
+In `onDragEnd`: `this.hitTest(".trash-icon", "50%")`, then compute the
 center delta (`targetX = currentX + (trashCenterX - cardCenterX)`) and tween
 into the target with `power2.in`, 0.45s, while the target pops from 1.35 with
 `elastic.out(1.2, 0.4)` over 1.4s. Improvements: end at `scale: 0.2` plus
@@ -95,7 +93,7 @@ motion values, not React state.
 
 ## Pointer followers
 
-Owner's jet (`08-aerial-physics\Physics2d.tsx:205-247`):
+A plane that follows the pointer:
 - `gsap.quickTo(plane, "x", { duration: 0.14, ease: "power3" })`, same for `y`.
 - Heading from `atan2(dy, dx)`, unwrapped to the shortest arc
   (`diff` normalised to -180..180) so it never spins the long way.

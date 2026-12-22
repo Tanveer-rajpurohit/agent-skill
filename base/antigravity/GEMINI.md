@@ -199,7 +199,7 @@ for one as a deliberate creative choice. They make a product look generated.
 19. Arbitrary spacing (7px, 13px, 22px) instead of a 4px/8px scale
 20. Grain or noise texture overlays applied everywhere
 
-Rules 13 and 14 apply to all prose. Also reject: pill-itis (`rounded-full` tags outside CTAs), white/black section checkerboards, motionless static layouts lacking Lenis/GSAP life, and unstyled OS chrome (`::selection`, scrollbars, native `<select>`).
+Rules 13 and 14 apply to all prose. Also reject: pill-itis (`rounded-full` tags outside CTAs), white/black section checkerboards, unstyled OS chrome (`::selection`, native `<select>`), and the defaults in `frontend/references/slop-rules.md` section A (cream with terracotta, serif "craft" type, 01/02/03 labels, Lenis plus parallax plus giant footer wordmark).
 
 ### The frontend rule: always load `design-direction` / `frontend` for UI work
 
@@ -213,7 +213,7 @@ Before creating or changing UI, read `design-direction` (if `DESIGN.md` is missi
 | Bug, broken layout, de-slop, redesign, polish | FIX |
 | Tokens, theme, text styles, dark mode, design system | SYSTEM |
 
-Pair `frontend` with `shadcn` or `astryx` when used, plus `motion` and `gsap`. Keep one continuous dominant ground (max 1 to 2 contrast bands total, zero white/black flipping), wire `Lenis` + `gsap.ticker` + `ParallaxRevealImage` / `SplitText` so UI feels alive, theme `::selection`/scrollbars/custom dropdowns, and inspect 2-3 captures in `design-direction/assets/references/web/` + stage real imagery for `LANDING` work.
+Pair `frontend` with `shadcn` or `astryx` when used, plus `motion` and `gsap`. Fonts, colours, layouts and effects named in any skill are options, never defaults: research the product's category, compare four different directions, and choose for that product. Product UI gets feedback and state motion only; a landing page gets one motion idea, chosen on purpose. Use real imagery for `LANDING` work.
 
 ---
 

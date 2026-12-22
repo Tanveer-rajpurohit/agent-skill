@@ -39,7 +39,6 @@ RULES: list[tuple[str, str, str]] = [
      r"\b(refactor|restructure|decouple|deep modules?|architecture review|clean up the codebase)\b"),
     ("grill-me", f"{SKILLS}/grill-me/SKILL.md", r"\b(grill me|challenge (my|this) (plan|design)|question my plan)\b"),
     ("humanizer", f"{SKILLS}/humanizer/SKILL.md", r"\b(humani[sz]e|sounds? like ai|ai-sounding|make (this|it) sound human)\b"),
-    ("caveman", f"{SKILLS}/caveman/SKILL.md", r"\b(caveman|less tokens|be brief)\b"),
     ("anatomy", f"{SKILLS}/anatomy/SKILL.md", r"\b(isometric|explainer figure|how does .* work diagram|technical illustration)\b"),
     ("hairline", f"{SKILLS}/hairline-create/SKILL.md", r"\bhairline\b"),
     ("design-direction", f"{SKILLS}/design-direction/SKILL.md",

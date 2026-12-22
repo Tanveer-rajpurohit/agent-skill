@@ -4,7 +4,7 @@ name: "{{Project name}}"
 description: "{{One sentence: what it is, for whom, the visual idea}}"
 colors:
   # Role names, not appearance names. 4 to 6 core values, rest derived.
-  surface: "{{#hex tinted, not pure white}}"
+  surface: "{{#hex, chosen for this product}}"
   surface-raised: "{{#hex}}"
   surface-inset: "{{#hex slightly darker than surface for inputs}}"
   ink: "{{#hex deep, tinted toward dominant hue}}"
@@ -50,9 +50,9 @@ rounded:
   full: "9999px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.full}"
+    backgroundColor: "{{colors.primary or colors.ink}}"
+    textColor: "{{colors.surface}}"
+    rounded: "{{sm, md, lg or full, from the product's own shapes}}"
     padding: "12px 24px"
   card:
     backgroundColor: "{colors.surface-raised}"
@@ -66,14 +66,21 @@ components:
 
 Direction in one line: **{{the big idea}}**.
 Positioning & audience: {{who, primary job, and link to .agents/product-marketing.md if present}}.
-The three ideas considered: {{obvious idea (rejected)}}, {{idea A}}, {{idea B}}, {{idea C}}. Chosen: {{X}} because {{reason}}.
+Category convention: {{what the 3 to 5 sites researched share, and whether this follows or breaks it}}.
+Directions considered (different ground, type voice and layout):
+
+| Direction | Ground / ink / accent | Type | Layout idea | Chosen or why not |
+|---|---|---|---|---|
+| {{A}} | {{#hex / #hex / #hex}} | {{faces}} | {{idea}} | {{reason}} |
+
+Defaults avoided: {{the two or three this brief pulled towards}}.
 The one memorable element: {{element}}.
 Plan review changes: {{what was revised after the swap test}}.
 
 ## Colors
 
 Dominant: {{hue and role}}. Accent: {{where it appears, at most 5 to 10 percent}}. Neutrals tinted toward {{hue}}.
-Reason for any dark or cream surface: {{one line, or "none used"}}.
+Why this ground for this product: {{one line}}.
 
 | Pair | Ratio | Use |
 |---|---|---|

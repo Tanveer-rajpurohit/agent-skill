@@ -27,7 +27,7 @@ R3F: toggle `frameloop` between `"always"` and `"never"`, or `invalidate()` with
 - No `getImageData`/`readPixels` per frame. Sample images on the GPU.
 - No allocations in `useFrame` (reuse Vector3, arrays).
 - Resize with ResizeObserver, debounce, set canvas size from clientWidth * dpr.
-- Compile only the variant used; `KHR_parallel_shader_compile` to poll status (owner CaseMediaCanvas).
+- Compile only the variant used; `KHR_parallel_shader_compile` to poll status.
 - Dispose textures, geometries, render targets on unmount. Handle `webglcontextlost`: show static fallback.
 
 ## Reduced motion

@@ -1,6 +1,6 @@
 # Lighting and camera
 
-Owner's rig (`build_world.py:968-1025`): Cycles, AgX, HDRI world strength 1.15, one sun (energy 4.5, angle 1.2 deg, warm `(1.0,0.92,0.8)`), camera by `(loc, target, lens)`. Interiors: area lights as fills (`build_interior.py:386-394`, energy 900 to 1800 W, size 3 to 10 m).
+Reference rig (`build_world.py:968-1025`): Cycles, AgX, HDRI world strength 1.15, one sun (energy 4.5, angle 1.2 deg, warm `(1.0,0.92,0.8)`), camera by `(loc, target, lens)`. Interiors: area lights as fills (`build_interior.py:386-394`, energy 900 to 1800 W, size 3 to 10 m).
 
 ## Units to remember
 
@@ -42,14 +42,14 @@ nt.links.new(env.outputs["Color"], nt.nodes["Background"].inputs["Color"])
 
 - Rotate with Mapping node (`ShaderNodeMapping`, Z rotation) fed by `ShaderNodeTexCoord` Generated.
 - Studio HDRIs (Poly Haven category "studio") give reflections for glossy packs with no light work. Pair with one key area light for direction.
-- Sun in sky HDRI is clipped on 1k and small; add a real `SUN` lamp aligned to it for crisp shadows (owner does).
+- Sun in sky HDRI is clipped on 1k and small; add a real `SUN` lamp aligned to it for crisp shadows (reference does).
 - Background for isolated product: `scene.render.film_transparent = True` (PNG RGBA), but the HDRI still lights and reflects.
 - Shadow catcher on a floor plane: `floor.is_shadow_catcher = True` (Cycles) and transparent film, to composite shadows on web backgrounds.
 - Backdrop sweep: plane with bevelled curve (or a floor plus wall with a bevel of 0.3 m) in plain material.
 
 ## Archviz interiors
 
-- Sun plus HDRI through openings; add large area fills inside standing in for bounce (owner does, 900 to 1800 W). Hide fills from camera if they sit in view.
+- Sun plus HDRI through openings; add large area fills inside standing in for bounce (reference does, 900 to 1800 W). Hide fills from camera if they sit in view.
 - Exposure: `scene.view_settings.exposure`. Prefer light changes first.
 - Many small emissive lamps: mesh emission (strength 8 in `build_interior.py:349-350`) plus a real area light for the actual illumination, since emission alone is noisy.
 - Keep enough light-path bounces: `scene.cycles.max_bounces = 8` default 12 is fine; lower for speed, check indirect corners.
@@ -70,15 +70,15 @@ cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_
 |---|---|---|
 | Packaging hero, can, bottle | 70 to 135 mm | compressed perspective, flatter, premium |
 | Product tabletop wide | 50 to 70 mm | |
-| Archviz exterior | 24 to 35 mm | owner uses 22 to 30 |
-| Archviz interior | 14 to 20 mm | owner 16 to 18; verticals converge, use `cam_data.shift_y` to keep verticals straight |
+| Archviz exterior | 24 to 35 mm | reference uses 22 to 30 |
+| Archviz interior | 14 to 20 mm | reference 16 to 18; verticals converge, use `cam_data.shift_y` to keep verticals straight |
 | Aerial | 30 mm | |
 
 - Keep verticals straight: level camera (rotation X = 90 deg looking horizontal) and use `shift_y` for framing.
 - Depth of field: `cam_data.dof.use_dof = True`, `dof.focus_object = subject` (or `focus_distance`), `dof.aperture_fstop = 2.8 to 5.6`. Product hero: f/4 to f/8 so the label stays sharp. Keep the label plane parallel to the sensor.
 - Resolution: `scene.render.resolution_x/y`, `resolution_percentage = 100`. Common: 1600x1600 square, 2400x1350 16:9.
-- Multiple views in one run: loop a dict of `(loc, target, lens)`, set `scene.render.filepath`, `bpy.ops.render.render(write_still=True)` (owner `render_views`).
-- Web fly-through: export cameras as empty pairs `CAM_nn` / `LOOK_nn` with a `t` prop and rebuild in three.js (owner `build_interior.py:301-319`).
+- Multiple views in one run: loop a dict of `(loc, target, lens)`, set `scene.render.filepath`, `bpy.ops.render.render(write_still=True)` (reference `render_views`).
+- Web fly-through: export cameras as empty pairs `CAM_nn` / `LOOK_nn` with a `t` prop and rebuild in three.js (reference `build_interior.py:301-319`).
 
 ## Composition quick rules
 

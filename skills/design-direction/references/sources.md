@@ -23,13 +23,15 @@ Bringhurst, The Elements of Typographic Style; Lupton, Thinking with Type; Alber
 
 - Anthropic frontend-design skill: https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md (paraphrased only).
 - DESIGN.md structure example (Firecrawl): https://www.ui-skills.com/design-md/firecrawl
-- unslop by Damir Sokolovsky: https://github.com/heydamir/unslop, CC BY 4.0, credited in `slop-rules.md`.
+- unslop by Damir Sokolovsky: https://github.com/heydamir/unslop, CC BY 4.0, credited in `../../frontend/references/slop-rules.md`.
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/ ; CSS Color 4: https://www.w3.org/TR/css-color-4/
 - Packaging World eight principles: https://www.packworld.com/article/package-design/strategy/8-principles-sales-effective-package-design
 - Font catalogues: https://www.fontshare.com, https://www.freefaces.gallery, https://fonts.google.com
 
-## Owner material
+## Reference material
 
 - `my-design-skill.skill`: 20 images in `assets/references/`, `scripts/contrast.py`, palettes. Third-party screenshots, private to this machine.
-- Web references in `assets/references/web/` (added 2026-12-09): owner screenshots (OneDrive Screenshots, 2026-12-09) and full-page captures from Downloads (Agentwork, Solidroad, LocalCan, Arrakis OG, Cofounder, Lightspark). Third-party work: study only, never reproduce brands, art or copy.
-- Overdot, Reclaim, Ink Bleed, GSAP studies: taste evidence, paths in `taste.md`.
+- Web references in `assets/references/web/` (added 2026-12-09): screenshots and full-page captures (Agentwork, Solidroad, LocalCan, Arrakis OG, Cofounder, Lightspark). Third-party work: study only, never reproduce brands, art or copy.
+- Anthropic on Claude's frontend defaults (cream near `#F4F1EA`, serif display, italic accents, terracotta; name patterns to avoid; propose several directions): model migration and prompting guides, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+- Pantone Cloud Dancer and Aqua Splash screen values: https://pantonecolors.net/pantone/cloud-dancer-11-4201-tcx/, https://pantonecolors.net/pantone/aqua-splash-14-4812-tcx/ (unofficial approximations)
+- Google Fonts and Fontshare catalogues, checked 2026-12-22

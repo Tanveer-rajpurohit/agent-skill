@@ -1,6 +1,6 @@
 # Sources
 
-Verify against the installed Blender version. Pages were consulted for names and behaviour; where WebFetch was blocked (docs.blender.org returned 403 to the author), details come from the owner's working scripts and release notes.
+Verify against the installed Blender version. Pages were consulted for names and behaviour; where WebFetch was blocked (docs.blender.org returned 403 to the author), details come from the reference working scripts and release notes.
 
 ## Blender
 
@@ -20,7 +20,7 @@ Verify against the installed Blender version. Pages were consulted for names and
 ## Assets and licences
 
 - Poly Haven: https://polyhaven.com (HDRIs, textures, models). All CC0: commercial use, no attribution needed. Licence page: https://polyhaven.com/license
-- API (used by owner): `https://api.polyhaven.com/files/<asset_id>` returns file URLs by type and resolution (`hdri`, `Diffuse`, `nor_gl`, `Rough`, `gltf`). Send a `User-Agent`. Assets list: `https://api.polyhaven.com/assets?t=hdris`.
+- API (used by reference): `https://api.polyhaven.com/files/<asset_id>` returns file URLs by type and resolution (`hdri`, `Diffuse`, `nor_gl`, `Rough`, `gltf`). Send a `User-Agent`. Assets list: `https://api.polyhaven.com/assets?t=hdris`.
 - Other sources (check each licence before use): ambientCG (CC0), Blender Studio assets (CC0/CC-BY, read per file), Sketchfab (per model licence), Quixel/Fab (own licence).
 - Record the source and licence next to each asset used in a client deliverable.
 
@@ -29,10 +29,3 @@ Verify against the installed Blender version. Pages were consulted for names and
 - glTF spec and extensions: https://github.com/KhronosGroup/glTF
 - three.js GLTFLoader, DRACOLoader, MeshoptDecoder: https://threejs.org/docs/
 - glTF-Transform (inspect, optimise): https://gltf-transform.dev
-
-## Owner's own files (examples to copy from)
-
-- `D:\coding\claude\blender\scripts\build_world.py` (helpers, materials, export)
-- `D:\coding\claude\blender\scripts\build_interior.py`, `build_outside.py` (reuse via exec, anchors)
-- `D:\coding\claude\blender\scripts\fetch_assets.py` (Poly Haven fetch)
-- `D:\coding\claude\scripts\bake_skies.py` (HDRI downscale for runtime)

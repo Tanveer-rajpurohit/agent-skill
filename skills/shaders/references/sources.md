@@ -20,4 +20,3 @@
 - MDN prefers-reduced-motion: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
 - MDN KHR_parallel_shader_compile: https://developer.mozilla.org/en-US/docs/Web/API/KHR_parallel_shader_compile
 - WCAG 2.3.1 three flashes: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold
-- Owner local: D:\coding\Web.Dev\learn\shaders\comic (PLAN.md, docs/phases, reference/src), D:\coding\claude\src (components, world, estate)

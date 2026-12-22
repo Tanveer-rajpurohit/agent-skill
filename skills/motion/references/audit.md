@@ -70,12 +70,12 @@ Then a verdict:
 - **Block**: any finding at standards 1 to 8, missing reduced motion on
   movement, or a cleanup leak.
 
-## Known findings in the owner's code (examples of the bar)
+## Example findings (the bar)
 
-| file:line | Finding |
+| Where | Finding |
 |---|---|
-| `gsap-mastery\src\projects\08-aerial-physics\Physics2d.tsx:255-313` | Ticker callback added per pointermove, cleanup discarded: leak |
-| `gsap-mastery\src\projects\06-draggable-inertia\DraggableInertia.tsx:93-101` | Exit to `scale: 0`; use 0.2 + autoAlpha and remove from tab order |
-| `gsap-mastery\src\projects\05-scroll-storytelling\ScrollStorytelling.tsx:162-178` | State shown by opacity change on nav buttons; use color/underline |
-| all gsap-mastery projects | No `prefers-reduced-motion` handling |
-| `D:\coding\claude\src\app\globals.css:226-230` | Global reduced-motion clamp to 1ms: passes, but check that opacity cues remain |
+| Pointer-follow component | Ticker callback added per pointermove, cleanup discarded: leak |
+| Drag to bin | Exit to `scale: 0`; use 0.2 + autoAlpha and remove from tab order |
+| Story navigation | State shown by opacity change on nav buttons; use color or underline |
+| Whole project | No `prefers-reduced-motion` handling |
+| Global CSS | Reduced-motion clamp to 1ms: passes, but check that opacity cues remain |

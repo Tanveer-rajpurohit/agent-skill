@@ -24,6 +24,9 @@ durable architectural decision or project invariant.
 - **Big** (two or more features, a new module, a new project, anything that
   needs a plan): follow the full flow below.
 
+On any longer task, say in a sentence or two what you plan to do before you
+start, then give a short update when you begin a major part or change the plan.
+
 ## The full flow for big tasks
 
 1. **Research first.** Look at how well-known apps solve the same feature and
@@ -92,6 +95,9 @@ falls into the same way.
 - Research references before designing: real sites in the same category, and
   the reference sites listed in `design-direction`. Say which ones shaped the
   design.
+- Fonts, colours, layouts, effects and references named in any skill are options,
+  never defaults. Research the product's category, compare a few real
+  directions, and choose for that product.
 - Every element earns its place. If the user can do the job without a button,
   section or badge, remove it.
 - Copy is for normal users: plain words, no tech jargon, no marketing filler.

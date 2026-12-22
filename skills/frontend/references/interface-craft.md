@@ -45,13 +45,11 @@ After shipping recurring components (used 2+ times), persist decisions in `.inte
   - Image outlines: 1px inset ring (`rgba(0,0,0,0.1)` light / `rgba(255,255,255,0.1)` dark) so bright/dark edges don't bleed into the background.
 - **Browser chrome & surface continuity**:
   - Match `::selection` (`background` = primary accent or translucent ink, `color` = crisp contrast) to the active theme palette.
-  - Style custom thin scrollbars (`scrollbar-width: thin`, `scrollbar-color`, `::-webkit-scrollbar` `5-6px`, hover thumb shift, and `@media (forced-colors: active)` reset).
-  - Set `caret-color: transparent` on non-editable typography so stray clicks never flash text cursors; keep visible accent caret inside `<input>` and `<textarea>`.
+  - Where a scrollbar shows inside a panel, theme it (`scrollbar-width: thin`, `scrollbar-color`) with a `forced-colors` reset.
 - **Precision polish**:
   - Concentric radius (`outer = inner + padding`).
   - Optical alignment (icon-side button padding ~2px tighter than text-side; nudge play icons ~2px right).
   - Symmetric card/panel padding unless layout asymmetry is deliberate.
-  - Keep pill shape (`rounded-full`) focused on primary CTAs or 1 compact toggle/bar; never turn lists of features, specs, or status labels into pill confetti.
   - Never use structural hacks (negative margins undoing parent padding, arbitrary `calc()` offsets, absolute positioning to dodge grid/flex flow).
 
 ## 4. Client state architecture ladder

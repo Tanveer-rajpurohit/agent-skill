@@ -70,17 +70,18 @@ Rules:
 - Use `ease: "none"` inside scrubbed timelines; the scroll is the easing.
 - `scrub: 0.5` to `1` for weight, `true` for UI-like precision.
 - Function values plus `invalidateOnRefresh: true` for anything measured.
-- Call `ScrollTrigger.refresh()` after fonts and images load (owner's loader
-  pattern waits on `document.fonts.ready` and image promises already).
+- Call `ScrollTrigger.refresh()` after fonts and images load (a loader
+  can wait on `document.fonts.ready` and image promises).
 - Create triggers top to bottom in page order, or set `refreshPriority`.
 - Pinning on mobile: test with the URL bar collapsing; consider
   `ScrollTrigger.normalizeScroll(true)` only if jitter appears.
 - One trigger per section, not per element; batch many small reveals with
   `ScrollTrigger.batch`.
 
-## Lenis sync (Overdot & portfolio-v3 pattern)
+## Lenis sync
 
-`SmoothScrollProvider.tsx` (`portfolio-v3`) and `usePageLenis.ts` (`Overdot`) create Lenis, bridge `lenis.on("scroll", ScrollTrigger.update)` into `gsap.ticker`, call `gsap.ticker.lagSmoothing(0)`, and trigger `ScrollTrigger.refresh()` after route changes once the next animation frame settles.
+Only for a scroll-driven scene that needs weighted scrolling. Native scroll is the
+right choice for content pages and product UI. One provider should create Lenis, bridge `lenis.on("scroll", ScrollTrigger.update)` into `gsap.ticker`, call `gsap.ticker.lagSmoothing(0)`, and trigger `ScrollTrigger.refresh()` after route changes once the next animation frame settles.
 
 ```ts
 const lenis = new Lenis({ lerp: 0.055, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
@@ -93,23 +94,26 @@ return () => { gsap.ticker.remove(onTick); lenis.destroy(); };
 
 Always check `window.matchMedia("(prefers-reduced-motion: reduce)").matches` before mounting Lenis so native scroll stays intact for reduced-motion users.
 
-## Signature portfolio reveal moves (`portfolio-v3`)
+## Reveal options
+
+Each is a known studio move, so it reads as borrowed when several appear together.
+Pick at most one.
 
 - **ParallaxRevealImage**: Animate container `clipPath: inset(100% 0 0 0) -> inset(0% 0 0 0)` with `0.9s power3.out` alongside inner media `scale: 1.15 -> 1`, then attach a continuous scrubbed `yPercent` parallax range inside `gsap.matchMedia()`.
 - **Pinned section watermark**: Pair a scrubbed/pinned monumental muted background numeral or wordmark (`22vw`) behind structured cards or showcase rows so scroll depth feels architectural without flashy blurs.
 - **RollingText / RollingButton**: Stack twin `<span>` labels vertically inside `overflow-hidden` and shift `-100%` on hover/focus (`300ms` quint out) so interactive triggers feel crisp and tactile.
 
-## Observer for wheel-driven worlds (owner pattern)
+## Observer for wheel-driven worlds
 
-`gsap-mastery\src\components\05\Spiral.tsx:51-60`: `Observer.create({ target:
+`Observer.create({ target:
 window, type: "wheel,touch,pointer", preventDefault: true, onChangeY })`
 accumulates `offset -= deltaY * 0.002` and records direction; a render loop
 reads the offset. Use only for a full-screen experience: it hijacks scroll, so
 provide keyboard input (arrow keys) and do not use it on content pages.
 
-## Loader to story handoff (owner pattern)
+## Loader to story handoff
 
-`05-scroll-storytelling\ScrollStorytelling.tsx`: progress tweens to 92 while
+Progress tweens to 92 while
 real assets load, finishes to 100 in 0.32s, then one exit timeline: chars out
 (stagger from end, `power3.in`), loader lifts (`power4.inOut`, 0.92s), content
 enters at 0.42s from `scale: 1.015`. Overlap the exit and the enter so there

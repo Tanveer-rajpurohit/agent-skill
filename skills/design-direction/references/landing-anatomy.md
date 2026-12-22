@@ -1,6 +1,9 @@
-# Landing page anatomy (start-to-end playbook)
+# Landing page anatomy
 
-Observed from six full-page captures the owner saved (files in `assets/references/web/`). Section lists are read from the screenshots; copy is paraphrased. Use the structure and rhythm, never the brand.
+How real landing pages are put together, noted from full-page captures. **Read
+the one or two sections closest to the brief, not the whole file.** They show how
+a page earns its order; none is a template. Copy is paraphrased. Captures are in
+`assets/references/web/` where that folder exists.
 
 ## The six pages, section by section
 
@@ -64,49 +67,32 @@ Observed from six full-page captures the owner saved (files in `assets/reference
 6. Get started: four screenshot tiles (docs, sandbox, playground, builder).
 7. Dark footer: "Talk with sales", six link columns, giant wordmark cropped at the bottom.
 
-## Two additional archetypes (learned from studio & owner benchmarks)
+## Two studio structures (now widely copied)
 
-### 7. Editorial Almanac & Halftone World (consumer outdoors, climate, craft)
-1. **Header**: tall calm light bar (`96-120px`), serif/humanist wordmark left, 4 clean links + subtle bordered action right.
-2. **Atmospheric Hero (`90dvh-1000px`)**: full-bleed deep ocean/terrain canvas or halftone shader, ONLY centered/left 2-line classic display headline (`64-84px`) + 1 crisp subline. Zero extra cards, coordinate bars, or KPI strips inside the hero fold.
-3. **Calm Essay (`140-180px` top gap)**: centered readable prose (`19-20px`, `max-width: 900px`) with loose hand-drawn monochrome/ink spot illustrations blended inline (`mix-blend-mode: multiply`).
-4. **Live World Forecast Card**: compact dark photographic/halftone ocean plate (`max-width: 820px`) holding the 3 real locations + hairline rows + crisp red/amber/green condition dots.
-5. **Dissolving World Band (`painted-coast-footer` pattern)**: `520-580px` full-bleed dark water/halftone strip dissolving smoothly via vertical gradient into the paper surface behind `01 / 02 / 03` bordered cards (`2-3px` ink edge or crisp card frame).
-6. **Audience & Art-Crowned Pricing**: clean 2-col cards featuring ink illustrations or halftone ocean header plates (`280-350px` image head above price & features) so every band carries real visual texture.
-7. **FAQ & Monumental Cropped Footer**: clean grid accordion; full-bleed dark ocean footer ending in a `140-220px` bottom-cropped display wordmark.
+- **Editorial almanac** (outdoors, climate, craft): atmospheric full-screen image
+  with two lines of type; a calm essay with drawings in the text; one live data
+  card; an image band dissolving into the page; pricing cards with artwork.
+- **Swiss photographic** (athletic, hardware): full-bleed photograph with large
+  type at the bottom left; a two-tone statement with a lot of air; one interactive
+  card; a half-photo, half-copy split; a device overlapping the pricing cards.
 
-### 8. Swiss Minimalist Grid & Full-Bleed Photography (athletic, hardware, high-craft)
-1. **Hero**: full-bleed editorial photograph (`85-92dvh`) with a subtle low-opacity `<canvas>` contour overlay (`mix-blend-mode: screen`), single floating high-opacity frosted nav pill top-right, and monumental bottom-left display type (`64-72px`, `-0.04em` to `-0.05em` tight tracking) + 1 short subline.
-2. **Statement & Process**: `160-240px` breathing room; centered uppercase micro eyebrow, large two-tone headline (first clause muted, second ink), then asymmetric `01 / 02 / 03` hairline step rows opposite a tall parallax photograph.
-3. **Minimal Interactive Forecast Card**: crisp white card (`max-width: 1120px`) with segmented location pills and bold animated bar meter (`Tabular` / clean labels, dot highlighting best windows).
-4. **50/50 Photo-and-Copy Split**: edge-to-edge full-bleed photograph filling left half, ultra-sparse typography pinned top and bottom on the right.
-5. **Live Device Mockup Bridging Pricing**: two tall quiet white bordered plan cards (`Free` vs `Pro`) flanking an interactive overlapping phone/app UI screen centered across the seam instead of another text table.
-6. **Pure `#000` Monumental Footer**: email signup top, generous link columns, and a giant edge-to-edge bottom wordmark (`18-24vw`) paired with the brand mark.
+Study the pacing. Copying either whole gives default D8 in the slop rules.
 
-## Patterns that repeat
+## What to take from these
 
-1. **Atmospheric briefs breathe first.** If the prompt asks visitors to *feel* a scene ("6am ocean before reading a word"), leave widgets, metric strips, and cards OUT of the hero fold. Place the interactive forecast UI right below the hero.
-2. **Hero = headline + visual world (never naked gradient CSS).** 7 of 8 archetypes open inside photography, painting, pixel scene, 3D render, or rich halftone ocean shader, never flat neutral grey boxes.
-3. **Contrast through edge transitions, restrained bands & whitespace.** Keep ONE continuous ground across the page with at most **1 to 2 deliberate contrast/primary/secondary bands total** — never flip light -> solid black -> light -> black section-by-section (place dark interactive cards inside contained panels surrounded by the primary ground instead of inverting the full `<section>`). Alternate `140-240px` calm whitespace around essays/statements with smooth dissolving world edges (`painted-coast-footer.png`, `landing-solidroad.webp`).
-4. **Alive choreography over dead static markup.** Pair Lenis smooth scroll + GSAP (`ParallaxRevealImage` clip unfold + scrubbed parallax, `SplitText` line-mask reveal, pinned watermark or scrubbed ruler) rather than leaving images and sections completely motionless.
-5. **Real UI / Art inside cards.** Crop live UI inside a product window or phone hardware frame (`Agentwork`, `Solidroad`, `Swiss`), or crown cards with halftone/ink illustrations rather than decorative Lucide icons.
-6. **Earned numbering & signal dots.** Use `01/02/03` on progressive steps or levels (`stipple-specimen-flow.png`, sequential stages); keep saturated dots (`Calm/Moderate/Rough` or optimal-hour pip) strictly on real status.
-7. **FAQ as asymmetric 2-col (`Title left, accordion right`) or airy 3-col grid.**
-8. **The hero world returns at the end** (closing image band or giant cropped wordmark footer) so the page finishes with weight.
+Observations, each with its limit. Options for a page live in
+`../../frontend/references/landing-playbook.md`.
 
-## Build order (playbook)
+- **The strong ones have a subject image, not a decorated background.** Several
+  use a landscape. Yours may be an object, a tool on a bench, a map or plain type.
+- **Hero contents follow the job.** Pages selling a feeling keep widgets out of
+  the first screen; pages selling a tool put the tool there.
+- **Sections change shape because the content changes:** a chat transcript, a
+  table, a price, a quote. None repeats three equal cards all the way down.
+- **Numbers label real steps or levels.** Where they do not, they are noise.
+- **Real product states inside cards** beat icons.
+- **Light and dark:** one main ground, with contrast kept to one or two moments.
+- **Endings differ:** a returned image, a big wordmark, a plain call to action, a
+  poster card. A cropped wordmark footer is now common enough to feel generic.
 
-1. Choose the world (photo, painting, pixel, 3D render) from the big idea. It appears in hero, one mid-page band, and the final CTA.
-2. Hero: nav, left headline under 10 words, one-sentence subhead, two CTAs, product window in the world.
-3. Proof strip: logos or one quote with a number.
-4. Statement: one two-tone sentence of positioning.
-5. How it works or features: 3 to 4 rows or chapters, each one real UI shot plus 1 to 2 sentences. Vary layout per row; no three-icon triad.
-6. Depth: one bento or use-case list with real states.
-7. Social proof: carousel or wall with names, roles and metrics; never invented.
-8. Trust and integrations.
-9. Pricing (if self-serve): toggle, 3 to 4 plans, one highlighted.
-10. FAQ: 5 to 10 real objections.
-11. Final CTA in the hero world.
-12. Footer with the closing image.
-
-Check against `slop-rules.md` and hand to `frontend` LANDING mode.
+If your plan matches one of these pages section for section, change it.

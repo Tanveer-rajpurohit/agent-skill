@@ -54,7 +54,7 @@ def carton(name, w, d, h, col, mat_body, mat_front, bevel=0.0015):
     return o
 ```
 
-Check: default `primitive_cube_add` UVs are 0..1 per face, but orientation can flip (text mirrored or rotated). Verify in the preview and fix with a Mapping node rotation (`ShaderNodeMapping` Rotation Z = 90 deg steps) or `scale.x = -1` on the mapping, never by editing the art. For a full wrap (all six faces from one dieline), set UVs explicitly with `me.uv_layers.new()` and write `uv[li].uv` per loop, like the owner's `cyl_uv` does.
+Check: default `primitive_cube_add` UVs are 0..1 per face, but orientation can flip (text mirrored or rotated). Verify in the preview and fix with a Mapping node rotation (`ShaderNodeMapping` Rotation Z = 90 deg steps) or `scale.x = -1` on the mapping, never by editing the art. For a full wrap (all six faces from one dieline), set UVs explicitly with `me.uv_layers.new()` and write `uv[li].uv` per loop, like the reference `cyl_uv` does.
 
 Photoreal cues for cartons: bevel 1 to 2 mm, paper roughness 0.45 to 0.6 with a faint paper-grain normal, a hint of gloss varnish via `Coat Weight 0.2` and `Coat Roughness 0.1` for gloss stock, slight thickness gap at flaps.
 

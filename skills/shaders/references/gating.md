@@ -27,7 +27,7 @@ export async function canRunShader(opts: { needsPointer?: boolean } = {}): Promi
   return { ok: true, webgpu };
 }
 ```
-Owner adds `isIntegratedOrLowGpu()` from `claude/src/world/gpuTier.ts` to lower quality rather than refuse.
+Add an `isIntegratedOrLowGpu()` check to lower quality rather than refuse.
 
 ## React mount
 ```tsx

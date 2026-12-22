@@ -1,4 +1,4 @@
-"""Reusable headless Blender scene skeleton, distilled from the owner's build_world.py.
+"""Reusable headless Blender scene skeleton, distilled from a production build script.
 
 Run (not executed by the skill author; check names against your installed Blender):
   blender -b --factory-startup -P scene_skeleton.py -- <out_dir> [--preview] [--render] [--glb]

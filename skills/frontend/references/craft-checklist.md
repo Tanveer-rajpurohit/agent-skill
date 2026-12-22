@@ -20,7 +20,7 @@ and polish passes. Direction and taste live in the project DESIGN.md
 - `tabular-nums` on changing numbers. Weights 400 to 700.
 
 ## Layout
-- 4px scale only. Related items 8 to 12px apart, groups 32 to 64px.
+- 4px scale only. Related items close, groups clearly apart.
 - Alignment on a shared grid; nested radius = outer radius minus padding.
 - Not everything centered; vary section rhythm.
 
@@ -36,8 +36,8 @@ and polish passes. Direction and taste live in the project DESIGN.md
 
 ## Polish (last pass)
 - Focus-visible ring on every control; hover, active, disabled all distinct.
-- One continuous dominant surface ground (max 1 to 2 contrast bands total; zero checkerboard white/black flipping).
-- Theme-matched `::selection`, custom `5-6px` scrollbar (with `forced-colors` fallback), `caret-color: transparent` on non-editable headings, and themed custom dropdowns (no raw white `<select>` menus).
-- Active motion baseline wired (`SmoothScrollProvider` with `Lenis` + `gsap.ticker`, `ParallaxRevealImage` or `SplitText`, tactile button states) with `prefers-reduced-motion` support.
-- Icons optically aligned; image aspect ratios fixed to avoid layout shift; keep pill styling scoped strictly to CTAs.
+- Section backgrounds follow the ground chosen in DESIGN.md; no light/dark flipping.
+- Selection colour, focus ring and dropdowns match the theme; scrollbar too where it shows, with a `forced-colors` fallback.
+- Motion matches the mode: feedback and state only in product UI; on a landing page, the one choice recorded in DESIGN.md. `prefers-reduced-motion` works.
+- Icons optically aligned; image aspect ratios fixed to avoid layout shift.
 - Favicon, title, meta, OG image; no placeholder copy; console clean.

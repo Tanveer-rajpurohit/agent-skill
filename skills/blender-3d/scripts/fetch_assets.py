@@ -1,6 +1,6 @@
 """Fetch free, commercial-use assets (Poly Haven, ambientCG) and record credits.
 
-Generalised from the owner's fetch_assets.py. Plain Python 3.10+, stdlib only; run outside Blender:
+Generalised from a production fetch script. Plain Python 3.10+, stdlib only; run outside Blender:
 
     python fetch_assets.py <assets_dir> \
         --hdri kloofendal_48d_partly_cloudy_puresky:2k \

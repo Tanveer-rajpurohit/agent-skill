@@ -1,8 +1,7 @@
 # Micro-interactions
 
 Small, frequent, and mostly CSS. Content distilled from Emil Kowalski's
-design engineering material, Rauno Freiberg's interaction notes, and the
-owner's Overdot CSS.
+design engineering material and Rauno Freiberg's interaction notes.
 
 ## Buttons and pressables
 
@@ -20,8 +19,7 @@ owner's Overdot CSS.
 ```
 
 - Hover changes color, background or border, never opacity alone (slop rule 17).
-- Overdot uses the same shape: 160ms colors, 120ms transform on `--ease-out-quint`
-  (`D:\coding\claude\src\app\globals.css:109-113`).
+- A good starting shape: 160ms colors, 120ms transform on `--ease-out-quint`.
 - Make the hit area at least 44x44px even if the visual is smaller.
 
 ## Enter without JS
@@ -59,8 +57,7 @@ transitions for anything triggered rapidly.
 ## Lists and stagger
 
 - 30 to 80ms per item, total near 400ms; never block clicks during it.
-- Overdot uses a CSS custom property index: `transition-delay: calc(var(--i) * 14ms)`
-  for dense rows (`globals.css:260-261`).
+- Dense rows: a CSS custom property index, `transition-delay: calc(var(--i) * 14ms)`.
 - Adding/removing items: animate height via `grid-template-rows: 0fr -> 1fr` or
   Motion `layout`; never animate `height: auto` with JS each frame.
 
@@ -69,11 +66,11 @@ transitions for anything triggered rapidly.
 - Line reveal: SplitText `type: "lines", mask: "lines"`, `yPercent: 100 -> 0`,
   `power4.out`, 0.8 to 1.2s, stagger 0.08. Revert the split on resize (SplitText
   `autoSplit: true` with `onSplit`).
-- Char reveal with depth (owner): `yPercent: 115, rotateX: -70`, stagger 0.025,
+- Char reveal with depth: `yPercent: 115, rotateX: -70`, stagger 0.025,
   parent `perspective: 900`. Mark chars `aria-hidden` and keep an accessible
-  label on the parent (owner does `aria-hidden` per char; add `aria-label`).
+  label on the parent (`aria-label`).
 - Number tickers: tween a plain object and write `textContent`, pad with
-  `padStart` so width does not jump (owner's loader `000` counter); use
+  `padStart` so width does not jump (a `000` counter); use
   `font-variant-numeric: tabular-nums`.
 
 ## Hold to confirm

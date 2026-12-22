@@ -59,7 +59,7 @@ Set `ReadLimit(4096)`, `SetReadDeadline` + `SetPongHandler` inside `ReadPump`, a
 
 ```protobuf
 syntax = "proto3";
-option go_package = "github.com/Tanveer-rajpurohit/<project>/proto/auth/v1;authv1";
+option go_package = "github.com/<owner>/<project>/proto/auth/v1;authv1";
 
 service AuthService {
   rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenResponse);

@@ -18,7 +18,7 @@ export default function Scene() {
   );
 }
 ```
-Owner adaptive DPR: `dpr={[isMobile ? 0.75 : 0.85, dpr]}` (EstateExperience.tsx).
+Adaptive DPR: `dpr={[isMobile ? 0.75 : 0.85, dpr]}`.
 drei `<PerformanceMonitor onDecline={() => setDpr(1)} />` lowers it at runtime.
 
 ## Fullscreen ShaderMaterial with stable uniforms
@@ -40,11 +40,11 @@ export function FullscreenQuad() {
 }
 ```
 Mutate `.value`; never recreate the uniforms object (causes recompile).
-GSAP: `gsap.to(uniforms.uProgress, { value: 1, duration: 1.2 })` (owner pattern).
+GSAP: `gsap.to(uniforms.uProgress, { value: 1, duration: 1.2 })`.
 
 ## Ping-pong (trails, feedback)
 drei `useFBO(256, 256, { type: THREE.HalfFloatType })` twice; each frame render
-sim into B reading A, swap. Owner: `comic/reference/src/gl/trailSim.ts`.
+sim into B reading A, swap.
 
 ## Postprocessing
 ```tsx

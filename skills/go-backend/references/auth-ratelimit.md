@@ -78,7 +78,7 @@ import (
     "net/http"
     "strings"
 
-    "github.com/Tanveer-rajpurohit/<project>/internal/utils"
+    "github.com/<owner>/<project>/internal/utils"
 )
 
 type contextKey string
@@ -131,8 +131,8 @@ import (
     "sync"
     "time"
 
-    "github.com/Tanveer-rajpurohit/<project>/internal/auth"
-    "github.com/Tanveer-rajpurohit/<project>/internal/utils"
+    "github.com/<owner>/<project>/internal/auth"
+    "github.com/<owner>/<project>/internal/utils"
     "golang.org/x/time/rate"
 )
 

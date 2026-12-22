@@ -1,6 +1,6 @@
 # Two worked recipes: interior and exterior
 
-Both come from the owner's Overdot build (`D:\coding\claude\blender\scripts\`). Paths below are relative to that folder. Both scripts `exec` `build_world.py` minus its `main()` call to reuse helpers, materials and render setup (`build_interior.py:21-22`, `build_outside.py:17-18`), and both end with a `--no-main` guard (`build_interior.py:421`, `build_outside.py:109`).
+Both come from the reference scripts named in `../SKILL.md`. Both scripts `exec` `build_world.py` minus its `main()` call to reuse helpers, materials and render setup (`build_interior.py:21-22`, `build_outside.py:17-18`), and both end with a `--no-main` guard (`build_interior.py:421`, `build_outside.py:109`).
 
 ## Shared foundation (`build_world.py`)
 
@@ -51,4 +51,4 @@ Both come from the owner's Overdot build (`D:\coding\claude\blender\scripts\`). 
 1. Copy the shared helpers (or `scripts/scene_skeleton.py`), set `ROOT` from args.
 2. Fetch textures and HDRI with `scripts/fetch_assets.py` (see `references/free-assets.md`).
 3. Exterior: HDRI + one sun, long lens, one hero material, one accent. Interior: HDRI + 2 to 4 large area lights, 16 to 18 mm at 1.7 m, coat on floors.
-4. Preview at 640 px / 32 samples, then the 96-sample 1600x900 pass the owner uses.
+4. Preview at 640 px / 32 samples, then the 96-sample 1600x900 pass the reference script uses.

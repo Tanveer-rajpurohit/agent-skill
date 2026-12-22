@@ -10,7 +10,7 @@
 | Colour looks | AgX look names changed in 5.0 | probe enum |
 | glTF exporter options | Draco, WEBP stable; meshopt and others added in later releases | `bpy.ops.export_scene.gltf.get_rna_type().properties.keys()` |
 | `use_nodes` | deprecated in 5.x, still needed on older | keep `True`, wrap in `try` only if it errors |
-| Shade smooth | `bpy.ops.object.shade_smooth_by_angle` exists from 4.1, replaces auto smooth | owner uses it (`build_outside.py:61`) |
+| Shade smooth | `bpy.ops.object.shade_smooth_by_angle` exists from 4.1, replaces auto smooth | reference uses it (`build_outside.py:61`) |
 | Mesh auto smooth | removed in 4.1 (`me.use_auto_smooth` gone) | use weighted normal / smooth by angle |
 
 Generic probe:
@@ -28,7 +28,7 @@ Also look up the API for the installed version at docs.blender.org/api/<version>
 - `bpy.ops` operators check context: mode (`mode_set` needs an active object), area (some need a 3D view and fail in background). Fix with `select_only`, `bpy.context.temp_override(...)`, or use the data API/bmesh instead.
 - `bpy.ops.object.mode_set` on a hidden or unlinked object raises. Link first, then select.
 - `bpy.context.active_object` after a `primitive_*_add` is the new object; capture it right away.
-- After changing transforms and reading `matrix_world` or `bound_box`, call `bpy.context.view_layer.update()` (owner does in `place`).
+- After changing transforms and reading `matrix_world` or `bound_box`, call `bpy.context.view_layer.update()` (reference does in `place`).
 - A script error does not set a non-zero exit code in every case: wrap `main()` in try/except that prints traceback and `sys.exit(1)`, or check expected output files exist.
 - Scripts run once per process; global state does not persist, but `.blend` saved from a previous run does. Do not open the old `.blend` and build on top: reset instead.
 - Rendering on a headless server needs a CPU fallback; EEVEE may need a virtual display.
@@ -36,12 +36,12 @@ Also look up the API for the installed version at docs.blender.org/api/<version>
 
 ## Modelling and shading
 
-- Box-projected UVs on curved walls stretch normal maps into streaks; unroll by arc length (owner `cyl_uv`).
+- Box-projected UVs on curved walls stretch normal maps into streaks; unroll by arc length (reference `cyl_uv`).
 - Bevel plus smooth shading over hundreds of segments streaks: use smooth by angle and skip the bevel (`build_outside.py:31-63`).
 - Boolean cutters left in the scene export as geometry. Delete and remove their collection.
 - Normals inverted on custom bmesh: `bmesh.ops.recalc_face_normals` after building; flip intentionally inside-out shells.
-- Roughness maps at 2k are heavy and invisible: downscale (owner saved about 1 MB per GLB).
-- Scanned textures carry colour casts and dirt: keep relief, replace albedo with a flat colour (owner plaster).
+- Roughness maps at 2k are heavy and invisible: downscale (reference saved about 1 MB per GLB).
+- Scanned textures carry colour casts and dirt: keep relief, replace albedo with a flat colour (reference plaster).
 - `obj.copy()` shares mesh data; `obj.copy()` plus `data.copy()` does not. Share for instances, copy only if you edit one.
 - Join with `bpy.ops.object.join()` uses the first object as target, so rename that one.
 - Transform apply before bevel or UV, otherwise bevel widths scale with object scale.
@@ -60,12 +60,12 @@ Also look up the API for the installed version at docs.blender.org/api/<version>
 
 - Custom node groups, procedurals, and Mix Shader chains do not survive glTF. Bake.
 - Alpha: set `mat.blend_method` or the right render method and glTF alpha mode will follow; check in three.js.
-- Scale: Blender metres equals glTF metres. Keep real scale, then scale at the three.js node, as the owner does with WORLD_SCALE.
+- Scale: Blender metres equals glTF metres. Keep real scale, then scale at the three.js node, as the reference scripts do with WORLD_SCALE.
 - Anchors lost: `export_extras=True` required; names are kept as node names.
 - Draco without a loader set up in the app: black or failed load. Confirm `DRACOLoader` path.
 - Do not commit generated GLBs without checking size; commit scripts, not caches.
 
-## Owner lessons that worked
+## Lessons that worked
 
 1. Everything in one script run from a clean scene; re-run is the edit loop.
 2. Constants mirrored with the web layout file, one comment each.

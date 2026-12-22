@@ -42,7 +42,7 @@ vec3 palette(float t, vec3 a, vec3 b, vec3 c, vec3 d){ return a + b*cos(6.28318*
 // iridescent: palette(t, vec3(.5), vec3(.5), vec3(1.), vec3(0.,.33,.67))
 ```
 
-## Mask idea (owner)
+## Mask idea
 ```glsl
 float r = uProgress * 1.6 + (fbm(p*3.) - .5) * .15;   // noisy growing radius
 float mask = smoothstep(r, r - .02, length(p - uClick));

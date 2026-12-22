@@ -1,6 +1,6 @@
 # Scene setup
 
-Code lives in `../scripts/scene_skeleton.py`. Copy it, edit `build_scene()`. Derived from `D:\coding\claude\blender\scripts\build_world.py`.
+Code lives in `../scripts/scene_skeleton.py`. Copy it, edit `build_scene()`. Derived from the reference `build_world.py`.
 
 ## Skeleton shape
 
@@ -8,7 +8,7 @@ Code lives in `../scripts/scene_skeleton.py`. Copy it, edit `build_scene()`. Der
 args -> constants (metres) -> helpers -> materials (once) -> builders(col, mats) -> lights/camera -> save .blend -> export / render
 ```
 
-- **Args.** `ARGS = sys.argv[sys.argv.index("--")+1:]`. First arg is a root dir, flags after (`--render`, `--preview`, `--glb`, `--views=a,b`). The owner filters views with `name.startswith(w)` (`build_world.py:1015-1019`), cheap partial renders.
+- **Args.** `ARGS = sys.argv[sys.argv.index("--")+1:]`. First arg is a root dir, flags after (`--render`, `--preview`, `--glb`, `--views=a,b`). the reference script filters views with `name.startswith(w)` (`build_world.py:1015-1019`), cheap partial renders.
 - **Reset.** `bpy.ops.wm.read_factory_settings(use_empty=True)` as the first call. With `--factory-startup` on the CLI you get clean prefs as well.
 - **Constants first.** Layout numbers at top with a comment naming the web file that mirrors them (`src/world/layout.ts`). Change a number in one place.
 - **Seed.** `random.seed(N)` once. Never use time or unseeded `random`.
@@ -38,9 +38,9 @@ This is pragmatic for a one-person repo. For a bigger one, put helpers in `bl_he
 
 ## Prefer data API over ops
 
-Ops (`bpy.ops.mesh.primitive_*`) depend on context and the active collection, and are slow in loops. Use them for primitives (owner does), then immediately `link()` and rename. For repeated geometry use `bmesh` + `mesh_object` (`annulus`, `prism_xz` in the owner's code).
+Ops (`bpy.ops.mesh.primitive_*`) depend on context and the active collection, and are slow in loops. Use them for primitives (reference does), then immediately `link()` and rename. For repeated geometry use `bmesh` + `mesh_object` (`annulus`, `prism_xz` in the reference code).
 
-## Mesh generation patterns from the owner
+## Mesh generation patterns from the reference scripts
 
 - **Extrude an outline** drawn in XZ along Y: `prism_xz` (`build_world.py:242`). Used for arch cutters and walls.
 - **Annulus slab**: generate loops of 4 verts around Z (`annulus`), faces between neighbouring loops. Any ring floor, curb, band.
@@ -50,13 +50,13 @@ Ops (`bpy.ops.mesh.primitive_*`) depend on context and the active collection, an
 ## Assets
 
 - Fetch with a separate script (`fetch_assets.py`): Poly Haven JSON API `https://api.polyhaven.com/files/<id>`, set a `User-Agent`, skip existing files, `try/except` per asset so one rename does not stop the rest.
-- Keep `blender/assets/{hdri,models,textures}` git-ignored if large. Owner's set: one 5.4 MB HDRI, textures 0.1 to 3 MB each, models up to 13 MB (cliff).
+- Keep `blender/assets/{hdri,models,textures}` git-ignored if large. Reference set: one 5.4 MB HDRI, textures 0.1 to 3 MB each, models up to 13 MB (cliff).
 - Import glTF: `bpy.ops.import_scene.gltf(filepath=...)`; diff `set(bpy.data.objects)` before and after to find the new ones (`import_asset`, `build_world.py:836`).
 - Load images with `bpy.data.images.load(str(path), check_existing=True)`.
 
 ## Anchors and the web contract
 
-Empties named `ANCHOR_k` with custom props survive GLB export as node `extras`. Document the contract in the script docstring: name, facing direction (owner: local -Y faces the visitor), size props. Axis note: Blender `(x,y,z)` becomes three.js `(x, z, -y)`.
+Empties named `ANCHOR_k` with custom props survive GLB export as node `extras`. Document the contract in the script docstring: name, facing direction (reference: local -Y faces the visitor), size props. Axis note: Blender `(x,y,z)` becomes three.js `(x, z, -y)`.
 
 ## Preview vs final
 

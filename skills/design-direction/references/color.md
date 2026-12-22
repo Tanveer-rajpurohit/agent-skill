@@ -1,70 +1,100 @@
 # Colour
 
-## Rules
+Nothing here is a default. The lists are raw material; the product decides.
 
-1. Start from the subject's materials, setting and audience. Reclaim names swatches after what the product handles (sand, sage, clay, steel). Ink Bleed's cream is paper because the subject is a printed comic. That is the standard for any cream or dark choice: state the reason.
-2. **One continuous ground + at most 1 to 2 contrast bands.** Keep the page anchored to ONE primary surface across ~75 to 85% of its height. Never alternate white -> black -> white -> black section-by-section (checkerboard slop). Use subtle surface steps (`surface-raised`, `surface-inset`) between sections, and place any dark instrument or primary/secondary colored band inside at most 1 to 2 deliberate focal moments (for example, hero or contained card/closing band).
-3. Pure gallery white (`#FFFFFF` + `#1F1F1F`, as in Tanveer's `portfolio-v3`), warm natural paper (`#FAF9F5` / `#F3F2EE` + charcoal `#141413` / `#17200d`), or rich dark obsidian (`#0C0C0E` + `#FAF9F5`) are valid grounds when paired with disciplined hierarchy and real photography/artwork. Otherwise tint neutrals cleanly toward the dominant world hue (`Overdot #F3F3F3`, `Reclaim #272b2d`).
-4. Name by role: `surface`, `surface-raised`, `surface-inset`, `ink`, `ink-muted`, `primary`, `accent`, `line`, `danger`. Map `accent` and `line-strong` directly into browser chrome (`::selection`, thin `scrollbar-color` / `::-webkit-scrollbar-thumb`, focus ring, and custom dropdown states). Components use roles, never raw hex.
-5. Bans by default: black plus blue/purple neon gradient; generic Tailwind white/slate SaaS UI; checkerboard light/dark alternating bands; timid palettes of five flat greys with no emotional warmth; loud multi-color pill rainbows; mesh blobs and glow orbs.
-6. Dark is a choice: a rich coloured dark (`#05141f` ocean navy, `#0C0C0E` obsidian, `#06344b` deep teal, aubergine, forest) held consistently, rather than flickering back and forth with white.
-7. Proven restrained harmonies (pick or shift toward the brief, never clash high-saturation hues):
-   - **Gallery Pearl (`portfolio-v3`)**: `#FFFFFF` canvas, `#1F1F1F` ink, `#F7F7F7` inset, subtle `#10B981` signal, faint tinted note accents (`#F4EEE7`, `#ECEDF3`, `#EAF0EB`).
-   - **Warm Parchment & Oxidized Coral (`airix`)**: `#FAF9F5` parchment canvas, `#EFE9DE` card surface, `#141413` ink, `#6C6A64` muted, `#CC785C` coral accent (contrast-darkened to `#B34712` when used as text).
-   - **Veritas Stone & Deep Teal (`veritas-agent`)**: Pure stone neutral surfaces (`#FFFFFF` / `#F5F5F5` light, `#000000` / `#1F1F1F` dark) paired strictly with crisp black/white primary action and deep teal focus/links (`teal-800` light / `teal-300` dark).
-   - **Mineral Slate & Harbor Ink (`Reclaim` / `Overdot`)**: `#F3F2EE` or `#F4F7F8` surface, `#272B2D` ink, `#185B8C` or `#0B4F52` single architectural accent.
-8. Reserve high-chroma status hues (emerald, amber, coral) for genuine live semaphores (`Calm / Moderate / Rough` dots, live run status) so surrounding paper and ink stay calm.
+## Choose
+
+1. **Start from the subject.** Its materials, setting, time of day, existing
+   brand and packaging. A storage app can take colour from cardboard and clay; a
+   comic can sit on paper because it is printed on paper.
+2. **Check the category.** Note the ground and accent of 3 to 5 real competitors.
+   Match them only where users rely on the convention (red for danger, a bank
+   that must look like a bank). Otherwise move away on purpose.
+3. **Choose the ground family first,** because it covers most of the page:
+   cool white, neutral white, warm white, pale tint, mid-tone, full-strength hue,
+   coloured dark, near-black. Consider at least three families per brief.
+4. **Then ink, then one accent** that differs in hue and temperature. Add a
+   second accent only if it has a job.
+5. **Judge it on the real layout** with the real image, not as swatches.
+6. **Measure every pair** with `scripts/contrast.py` and record the ratios.
+
+## Hues to draw from
+
+Alphabetical, so the order means nothing. Ratios are WCAG contrast with
+`#161617` / with white. Take one, shift it, or ignore the list.
+
+| Colour | Hex | Dark / white | What it can do | Limits |
+|---|---|---|---|---|
+| Aqua Splash (Pantone 14-4812) | `#85CED1` | 10.1 / 1.8 | Ground or large panel: water, health, travel, summer | Dark text only |
+| Cloud Dancer (Pantone 11-4201) | `#F0EEE9` | 15.6 / 1.2 | Quiet warm-neutral ground for objects and photography | Sits next to the cream default; needs a reason |
+| Ember | `#E2582B` | 4.9 / 3.7 | Signal, one action, heat, food | White text only when large; on cream it becomes default D1 |
+| Fog | `#F1F2F6` | 16.2 / 1.1 | Cool ground for tools, data, long sessions | Goes flat without one strong element |
+| Graphite | `#161617` | - / 18.1 | Ink, or a neutral dark ground for media and studio tools | With one bright accent it becomes default D7 |
+| High-vis yellow | `#F3EA2F` | 14.3 / 1.3 | Full ground, wayfinding, sport, logistics, highlight | Never as text on a light ground |
+| Lilac | `#E1DAFC` | 13.5 / 1.3 | Pale ground or text on deep red: beauty, learning, culture | Keep away from blue-violet gradients |
+| Linen | `#F4F1EA` | 16.0 / 1.1 | Paper, craft, archives | This exact hex is Claude's own habit. Last choice, never with a serif and orange |
+| Oxblood | `#440001` | 1.1 / 16.9 | Coloured dark ground or ink: hospitality, fashion, night | Check on poor screens; reads as black when small |
+| Olive | `#9A9A76` | 6.3 / 2.9 | Mid-tone fill, packaging, outdoors | Not for text on light |
+| Sea foam | `#8FCFC6` | 10.3 / 1.8 | Soft accent on dark, calm panel, care | Dark text only |
+| Steel blue | `#9DADC4` | 7.9 / 2.3 | Secondary panels, charts, weather, engineering | Not for text on light |
+| Stone | `#6B6A66` | 3.3 / 5.4 | Secondary text on light grounds | 4.7 on Cloud Dancer, 4.0 on Lilac: check |
+| Wine | `#621422` | 1.4 / 12.8 | Ink with warmth, deep panel, primary action | One deep red per page, this or Oxblood |
+
+Hex values for the two Pantone names are third-party screen approximations. Use a
+physical chip for print.
+
+## Seven ways these can combine
+
+Illustrations of range, not presets. They differ in ground on purpose. Ratios are
+for the text pair named.
+
+| Ground | Text | Second and accent | Could suit |
+|---|---|---|---|
+| Fog | Graphite 16.2 | Steel panels, Ember for one urgent state | Operations, finance, admin |
+| Oxblood | Lilac 12.5 | Olive details 5.8 | Perfume, restaurants, music |
+| Aqua Splash | Oxblood 9.4 | Cloud Dancer panels | Swimming, clinics, travel |
+| High-vis yellow | Graphite 14.3 | Wine actions 10.1 | Sport, freight, festivals |
+| Lilac | Wine 9.5 | Yellow highlight behind text | Learning, community, publishing |
+| Graphite | Cloud Dancer 15.6 | Sea foam 10.3, Olive secondary 6.3 | Audio, camera, studio tools |
+| Olive | Graphite 6.3 | Cloud Dancer panels, Wine actions on them 11.0 | Garden, outdoor gear, grocers |
+
+More to browse: the `feralui` MCP `find_colors` (traditional Japanese colours),
+photographs of the subject, its packaging, its workplace.
+
+## Rules that hold for any palette
+
+- Hold one ground across most of the page. One or two contrast bands at most.
+- Name by role (`surface`, `surface-raised`, `surface-inset`, `ink`, `ink-muted`,
+  `primary`, `accent`, `line`, `danger`). Components never use raw hex.
+- Tint neutrals slightly toward the main hue. Pure white and pure black are fine
+  when chosen.
+- Keep saturated status colours for real status, always with an icon or label.
+- Gradients are for light and atmosphere, never on text, buttons or metrics.
+- When a photo or painting leads, sample the ground from it and take the accent
+  from its smallest strong area.
+- Text over an image sits in a calm zone; measure at that exact spot.
 
 ## Working in OKLCH
 
-OKLCH (`oklch(L C H)`, CSS Color Level 4) is perceptually uniform, so equal lightness steps look equal. Build a ramp by changing L and C at a fixed hue; do not just darken HSL. Use `color-mix(in oklch, ...)` for tints and `color-mix(in oklab, var(--ink) 14%, transparent)` for lines. Keep chroma within the display gamut (check with a gamut mapper; the `@supports (color: oklch(0 0 0))` fallback is a hex). Derive hover and active states by a fixed L delta (about 0.06).
+Equal lightness steps look equal, so build ramps by changing L and C at a fixed
+hue. Hover and active: shift L by about 0.06. Tints and lines: `color-mix`.
 
 ```css
 :root {
-  --surface: oklch(96% 0.01 240);
-  --ink: oklch(22% 0.03 240);
-  --primary: oklch(45% 0.12 240);
-  --accent: oklch(78% 0.17 85);
+  --surface: oklch(96% 0.01 var(--hue));
+  --ink: oklch(22% 0.03 var(--hue));
   --line: color-mix(in oklab, var(--ink) 14%, transparent);
 }
 ```
 
+Draw 5 to 10 shades per hue. Default to sRGB, add P3 inside
+`@media (color-gamut: p3)`. Lightness above about 0.87 usually takes dark text,
+but only a contrast check proves it.
+
 ## Contrast
 
-WCAG 2.x: body text 4.5:1, large text (24px, or 19px bold) 3:1, UI boundaries and focus indicators 3:1. APCA is a useful second opinion for dark mode but is not the legal standard. Run:
+WCAG 2.2: body 4.5:1, large text (24px, or 19px bold) 3:1, UI edges and focus
+rings 3:1. APCA is a useful second opinion on dark themes (Lc 75 minimum for
+body), not the compliance standard.
 
-`python scripts/contrast.py --pairs "#fff:#1E7A3C" "#14181C:#F4F7F8"`
-
-Record the ratios in the DESIGN.md Colors table (Overdot does: ink-950 on page 18.6, sea-800 on page 8.4). Common failure: white on saturated orange, pink or sky blue; use deep ink on them instead. Text over images or 3D: place in a calm zone, use graphite or darker below 30px, add a feathered 70 to 85 percent wash behind busy areas (Overdot section 4), measure at the exact spot.
-
-Never rely on colour alone for meaning. Add an icon, label or pattern.
-
-## Gradients
-
-Atmosphere or light only (sunrise, heat, dusk, mist), with neighbouring or story-telling hues. Not on buttons, text or metrics. For backgrounds use the `feralui` MCP (`find_colors`, `create_gradient`) with a brand palette; grain only where it earns its place.
-
-## Process
-
-1. Three adjectives and the one place colour must be remembered.
-2. Dominant hue from the subject. 3. Accent differing in hue and temperature. 4. Tint neutrals, choose a deep ink. 5. Check pairs. 6. Swatch on a real layout, not a grid of squares. 7. Palette test against `slop-rules.md`.
-
-## Starting palettes (from the owner's `my-design-skill`, contrast checked there)
-
-| Name | Roles | Use |
-|---|---|---|
-| Ledger Mint | surface `#E9F1EA`, ink `#0F2A1D`, action `#1E7A3C`, glow `#B6E36B` | finance, calm, not blue |
-| Ember Lagoon | ember `#F0743A`, lagoon `#3AA6C4`, mist `#F4F7F8`, ink `#14181C` | wellness, energy to calm |
-| Maroon Mustard | maroon `#6B1F2A`, mustard `#E9A21B`, deep `#2B1410` | food, packaging |
-| Riso Pop | pink `#FF4F9A`, teal `#00796F`, yellow `#FFD23F`, ink `#1B1B3A` | culture, events |
-| Forest Coral | forest `#0F4C45`, mist `#E6F2EE`, coral `#FF8A5B` | sustainable, craft |
-| Peach Circuit | peach `#F4A261`, lilac `#D9D2FA`, aubergine `#1D1B26` | deep tech, warm |
-
-Treat them as seeds to shift, not finished answers, and do not reuse one unchanged on consecutive projects.
-
-## Sourced rules (see `books-and-methods.md`)
-
-- **Judge in context** (Albers): colour is relative to its neighbours. Never approve a palette as a swatch grid; approve it on the layout with the hero image.
-- **Shades up front** (Refactoring UI): 5 to 10 shades per hue, 8 to 10 greys; pick base, darkest, lightest, fill by eye. Design greyscale first, add colour second.
-- **OKLCH practice** (Evil Martians): store as custom properties, swap values per theme; hover via `oklch(from var(--x) calc(l + 0.1) c h)` (decimals, not percent, inside calc); sRGB default and P3 inside `@media (color-gamut: p3)`; L at or above about 0.87 pairs with dark text, but verify contrast, OKLCH alone does not guarantee it.
-- **APCA targets** (Myndex docs, ARC readtech): Lc 90 preferred for body at 14px/400+, Lc 75 minimum for body at 18px/400+, Lc 60 for other readable text at 24px/400 or 16px/700. WCAG 2.2 ratios stay the compliance floor; report both for dark themes.
-- **Image-led palettes** (owner references): when the hero is a painting or photo, sample the dominant hue from the image, keep UI neutrals tinted toward it, and take the accent from the image's warmest small area (poppy red, sunset orange, lime).
+`python scripts/contrast.py --pairs "#161617:#F1F2F6" "#E1DAFC:#440001"`

@@ -1,12 +1,16 @@
-# Visual references from the owner
+# Visual references
 
-Twenty screenshots collected by the owner. Names below are labels from what is visible in each image. Typefaces are identified by eye and are approximate. Colors are approximated from the images.
+Notes on twenty collected screenshots. Names below are labels from what is visible in each image. Typefaces are identified by eye and are approximate. Colors are approximated from the images.
 
 Use these to learn **principles and signature moves**, not to copy layouts, wordmarks or illustrations. Never reproduce a specific brand, logo or artwork. When the brief is similar to a reference, borrow the reasoning and make something that belongs to the new subject.
 
 One caution on taste: a few of the references use devices that are on the slop list (a logo wall, glass surfaces, a cream or beige ground). In those pieces the device was a choice tied to the subject and carried by strong craft. Follow the reasoning, not the device.
 
 ## Gallery: open the images
+
+The image files are third-party work and are not part of the public repo. If
+`assets/references/` is missing, use the notes for ideas and research live sites
+instead.
 
 The 20 images are stored in `assets/references/` (paths are relative to the skill folder). **Look at them, do not rely on the text notes alone.** The notes below describe the images, but only the pictures show proportion, density, texture and finish.
 
@@ -185,16 +189,5 @@ Open the image before borrowing. Landing page structures are in `landing-anatomy
 | `og-arrakis.jpg` | OG card, product fading into an orange dune | Serif headline plus logo left, UI right melting into sand with particles; mono status labels |
 | `landing-cofounder-pixel.webp` | Pixel-art world landing | Full-bleed pixel landscape hero; pixel illustrations as chapter covers; word-search grid as proof |
 | `landing-lightspark.webp` | Fintech API, floating blurred cards | Product objects on coloured blurs; thin-ruled stat columns; giant cropped wordmark footer |
-
-### What this owner likes (synthesis)
-
-1. **A world, not a background.** Painterly or illustrated landscapes, film photography, pixel scenes and dunes as the hero. The image is the brand; the UI floats in it.
-2. **Quiet light UI over rich imagery.** White or near-white panels, regular-weight type, small sizes, no chrome. Contrast comes from image versus calm, not from colour on buttons.
-3. **Small marks over big imagery.** A compact white symbol or wordmark centred or cornered on a large image.
-4. **Editorial sparseness.** Hairline rules, asymmetric captions, lots of empty field, small images with crop marks.
-5. **Image effects with a reason.** ASCII, dither, stipple, halftone, pixel-sort, dot-matrix type. One effect per project, tied to the subject (data, archive, signal).
-6. **Mono metadata.** Spec-sheet labels, numbered captions, status text in a monospace beside a quiet grotesk or a calm serif headline.
-7. **Product renders and real UI.** Photoreal objects and true product screenshots, cropped and bleeding off edges.
-8. **Warm accents on cool calm.** Orange, lime, poppy red against sky blue, grey or paper.
 
 Watch-outs: blur auras drift into purple-blue (slop 1); cream footers need a reason; grain only on photographic subjects.
