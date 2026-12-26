@@ -67,6 +67,8 @@ general finish. Do not combine scenes to look richer.
 
 - Make or source the real images before layout. Photographs, renders
   (`blender-3d`), drawings or product captures; not empty boxes.
+- Options for image-led sections: `../design-direction/references/composition.md`.
+  Options for cards: `card-patterns.md`.
 - Vary the section layout because the content differs, not for variety.
 - Give the page one place of real scale contrast and one of real quiet.
 - Headline under about ten words, solid colour, no accent word.

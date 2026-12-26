@@ -25,6 +25,7 @@ be right for a subject. Two or more together is a template.
 | D7 | Near-black ground with one neon or acid accent | A coloured dark, or a light ground |
 | D8 | The studio landing kit: pale ground, Lenis, parallax image unfold, numbered rows, giant cropped footer wordmark | Pick at most one of these, with a reason, and invent the rest |
 | D9 | Defensive grey: steel boxes, telemetry strips, coordinates in the header | Real imagery, real product UI, or fewer boxes |
+| D10 | A photo in a small centred box with a title and centred lines stacked under it | Could image, title and facts share one picture? See `../../design-direction/references/composition.md` |
 
 ## B. The 20 banned patterns
 
@@ -33,7 +34,7 @@ be right for a subject. Two or more together is a template.
 | 1 | Purple-to-blue gradient grounds or accents | One brand hue on a tinted neutral |
 | 2 | Gradient text | Solid text with real size contrast |
 | 3 | Floating pill or badge above the headline | Nothing, or a real breadcrumb or release link |
-| 4 | Three icon cards in a row | A comparison, a dense list, or one feature shown properly |
+| 4 | Three icon cards in a row | A comparison, a dense list, one feature shown properly, or an idea from `card-patterns.md` |
 | 5 | Emojis in headings | Specific words |
 | 6 | Cards with a coloured left border | A neutral border or a surface step |
 | 7 | Glass cards | An opaque surface |
@@ -82,7 +83,7 @@ for real code or readings. Write the reason in `DESIGN.md`.
 ## E. Scan and check
 
 `python scripts/slop_scan.py <src>` prints `file:line:id name:snippet`. Hits are
-candidates; confirm each in context. The scanner cannot see D8, D9, 4, 8, 9, 18,
+candidates; confirm each in context. The scanner cannot see D8, D9, D10, 4, 8, 9, 18,
 S5, S6, S17 or S19, so judge those in the browser.
 
 1. **Swap.** Put a rival's name on it. If nothing else has to change, it is generic.

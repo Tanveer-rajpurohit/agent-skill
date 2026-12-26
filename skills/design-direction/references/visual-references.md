@@ -190,4 +190,11 @@ Open the image before borrowing. Landing page structures are in `landing-anatomy
 | `landing-cofounder-pixel.webp` | Pixel-art world landing | Full-bleed pixel landscape hero; pixel illustrations as chapter covers; word-search grid as proof |
 | `landing-lightspark.webp` | Fintech API, floating blurred cards | Product objects on coloured blurs; thin-ruled stat columns; giant cropped wordmark footer |
 
+## Composition and cards (added 2026-12-26)
+
+| Images | Notes in |
+|---|---|
+| `assets/examples/*.jpg` (our own demo, always installed) | `composition.md`, `../../frontend/references/card-patterns.md` |
+| `assets/references/composition/` (screenshots of other sites, local only) | the same two files |
+
 Watch-outs: blur auras drift into purple-blue (slop 1); cream footers need a reason; grain only on photographic subjects.

@@ -58,11 +58,14 @@ It is evidence of taste and past work, not a spec to copy.
 6. **Write `DESIGN.md`** from `DESIGN-TEMPLATE.md`: tokens with roles, faces with
    licences, one wireframe, the one memorable element, the motion choice. Measure
    contrast: `python scripts/contrast.py --pairs "fg:bg" ...`.
-7. **Plan the real assets.** List each image, render or illustration the page
+7. **Consider the composition.** For a hero, cover or image-led section, look at
+   `references/composition.md` for ways image, title and facts can share one
+   picture, and for the boxed layout that tends to appear without a decision.
+8. **Plan the real assets.** List each image, render or illustration the page
    needs and how it gets made (`blender-3d`, an image generator if the agent has
    one, `feralui`, licensed photos). A physical product cannot be carried by CSS
    boxes.
-8. **Hand off** to `frontend`. After the build, compare desktop and 390px with
+9. **Hand off** to `frontend`. After the build, compare desktop and 390px with
    the direction line, rerun the slop checks, fix the three weakest things.
 
 ## Floor
@@ -80,6 +83,8 @@ It is evidence of taste and past work, not a spec to copy.
 |---|---|
 | Colour options, contrast, OKLCH | `references/color.md` |
 | Type options, pairing, scale | `references/typography.md` |
+| Joining image and type: options, what goes wrong | `references/composition.md` |
+| Cards with a real picture and a live state | `../frontend/references/card-patterns.md` |
 | Finding a stronger idea | `references/brand-direction.md` |
 | Positioning, voice, copy | `references/brand-positioning-copy.md` |
 | How real landing pages are built (read one section) | `references/landing-anatomy.md` |

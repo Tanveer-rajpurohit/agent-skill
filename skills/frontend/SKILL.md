@@ -63,16 +63,20 @@ product, pick again.
 3. **Motion here is feedback and state only:** press, open, close, reorder,
    load. Native scroll. No parallax, smooth-scroll library, scroll reveals or
    hero choreography on dashboards, tools, settings or forms.
-4. Build, run `references/craft-checklist.md`, verify (below).
+4. Planning cards? `references/card-patterns.md` has options beyond the icon box.
+5. Build, run `references/craft-checklist.md`, verify (below).
 
 ### LANDING: marketing or landing page
 
 1. Read `DESIGN.md` and `references/landing-playbook.md`.
 2. Read `references/slop-rules.md` sections A and B, and write down the defaults
    this brief will pull you towards.
-3. Build section by section. **Motion is one deliberate choice** from the options
+3. For image-led heroes see `../design-direction/references/composition.md`, for
+   any set of cards see `references/card-patterns.md`. Both list options; choose
+   by subject or invent a better one.
+4. Build section by section. **Motion is one deliberate choice** from the options
    in the playbook, including none. Load `motion` (and `gsap`) only for that.
-4. Look at the first render, list the defaults it used anyway, replace them, then
+5. Look at the first render, list the defaults it used anyway, replace them, then
    do the finish pass and the ship gate.
 
 ### REVIEW: audit, critique, a11y, motion
