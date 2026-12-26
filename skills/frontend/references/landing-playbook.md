@@ -48,6 +48,7 @@ wins.
 |---|---|
 | None beyond control feedback | Speed, trust, or repeat visits matter most |
 | One hero moment | There is one thing worth revealing |
+| An object that changes: assembles, turns, fills, opens (`../motion/references/object-animation.md`) | The subject is a thing people make, use or buy |
 | One scroll-driven scene | A process or change is clearer when scrubbed |
 | Direct manipulation: drag, tilt, toggle | The product is physical or configurable |
 

@@ -84,6 +84,7 @@ It is evidence of taste and past work, not a spec to copy.
 | Colour options, contrast, OKLCH | `references/color.md` |
 | Type options, pairing, scale | `references/typography.md` |
 | Joining image and type: options, what goes wrong | `references/composition.md` |
+| An object that builds, turns, melts or opens on hover or scroll | `../motion/references/object-animation.md` |
 | Cards with a real picture and a live state | `../frontend/references/card-patterns.md` |
 | Finding a stronger idea | `references/brand-direction.md` |
 | Positioning, voice, copy | `references/brand-positioning-copy.md` |

@@ -73,7 +73,9 @@ product, pick again.
    this brief will pull you towards.
 3. For image-led heroes see `../design-direction/references/composition.md`, for
    any set of cards see `references/card-patterns.md`. Both list options; choose
-   by subject or invent a better one.
+   by subject or invent a better one. When an object could carry the page or a
+   card, `../motion/references/object-animation.md` shows how to render one that
+   changes on hover, load or scroll.
 4. Build section by section. **Motion is one deliberate choice** from the options
    in the playbook, including none. Load `motion` (and `gsap`) only for that.
 5. Look at the first render, list the defaults it used anyway, replace them, then

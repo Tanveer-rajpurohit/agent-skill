@@ -76,18 +76,9 @@ a photo while a notch opens in its edge.
 
 ## How the examples were built
 
-**Object sequence.** 24 transparent frames from Blender
-(`../../design-direction/scripts/object_states.py`), packed 6 across into one WebP
-of 512px frames (370 KB to 1.1 MB each), played by `../scripts/frame-scrub.js`,
-which can turn round mid-way. Render three test frames before the full set. Load
-sheets when the section is near, and keep a still image underneath.
-
-```js
-import { frameScrub } from './frame-scrub.js';
-const film = await frameScrub(canvas, { speed: 3.4 });  // data-sheet, data-cols, data-frames, data-rest
-card.addEventListener('pointerenter', () => film.to(film.end));
-card.addEventListener('pointerleave', () => film.to(film.rest));
-```
+**Object sequence.** Frames rendered in Blender and played on a canvas. Choosing
+the object, rendering, packing and the player are all in
+`../../motion/references/object-animation.md`.
 
 **Tint and inset**, without moving the layout. `.on` is set by pointer, focus or
 scroll position:

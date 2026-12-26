@@ -1,6 +1,6 @@
 ---
 name: blender-3d
-description: "Use when working with Blender or bpy: building a 3D scene or model from Python in headless mode (blender -b -P), product and packaging mockups (box, can, pouch with a PNG label), photoreal renders, archviz interiors and exteriors, lighting/HDRI/camera setup, Poly Haven assets, or glTF/GLB export for three.js and React Three Fiber. Also for replacing flat SVG mockups with rendered ones."
+description: "Use when working with Blender or bpy: building a 3D scene or model from Python in headless mode (blender -b -P), product and packaging mockups (box, can, pouch with a PNG label), photoreal renders, archviz interiors and exteriors, lighting/HDRI/camera setup, Poly Haven assets, glTF/GLB export for three.js and React Three Fiber, or rendered object animations for landing page heroes and cards. Also for replacing flat SVG mockups with rendered ones."
 ---
 
 # blender-3d
@@ -69,6 +69,7 @@ Args after `--` are parsed from `sys.argv` (`build_world.py:23-25`). Blender's o
 
 | Need | Read |
 |---|---|
+| An object that changes on hover, load or scroll on a web page (frame sequence) | `../motion/references/object-animation.md` (code in `../motion/scripts/`) |
 | Script skeleton, helper functions, args, asset loading, scene reset | `references/scene-setup.md` (code in `scripts/scene_skeleton.py`) |
 | Studio and 3-point light, HDRI, softbox, camera, DoF, composition | `references/lighting-camera.md` |
 | Principled BSDF 4.x, textures, bevels, roughness variation, imperfections | `references/materials.md` |

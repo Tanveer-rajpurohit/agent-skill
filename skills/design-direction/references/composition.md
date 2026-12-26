@@ -62,8 +62,8 @@ to pause.
   other sites are for ideas; their images usually belong to someone.
 - **People:** use licensed stock for invented teams. Do not place a real,
   recognisable person in an event or brand they have no part in.
-- **Objects:** render them (`blender-3d`). `../scripts/object_states.py` has three
-  worked examples.
+- **Objects:** render them. `../../motion/references/object-animation.md` covers
+  choosing, rendering and playing an object that changes; `blender-3d` covers stills.
 - **Cut-outs:** a mask from a background-removal model, checked on a strong
   colour. On black backgrounds, brightness alone makes a clean mask. For scenes,
   mask everything in front of the word (subject, ridge, spray), not only the subject.

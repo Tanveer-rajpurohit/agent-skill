@@ -5,7 +5,9 @@ description: >
   transitions, micro-interactions (press, hover, toggles, toasts, popovers),
   scroll storytelling (ScrollTrigger, scroll-driven CSS, Lenis), drag and
   inertia, springs and physics, Flip layout moves, page and route transitions
-  (View Transitions API), loaders, text reveals, reduced motion, and motion
+  (View Transitions API), loaders, text reveals, rendered object animation for
+  heroes and cards (a product or object that assembles, turns, melts or opens on
+  hover, load or scroll, made with Blender frames), reduced motion, and motion
   review or audit. Picks the tool (CSS, Motion, GSAP, View Transitions,
   scroll-driven CSS), sets tokens and exact values, and audits with file:line
   findings. GSAP API mechanics live in the gsap skill.
@@ -55,6 +57,8 @@ What moves?
 │    └─ anything else or richer physics ─> GSAP Draggable + InertiaPlugin
 ├─ Pointer-follow or per-frame values (cursor objects, physics, canvas)
 │    └─ gsap.quickTo / gsap.ticker or Motion useSpring; canvas for particles
+├─ A real-looking object changes state (assembles, turns, fills, opens)
+│    └─ rendered frames on a canvas ─> references/object-animation.md
 ├─ Multi-step choreography (loader, hero intro, text split)
 │    └─ GSAP timeline (+ SplitText). Motion sequences only if small.
 └─ React component enter/exit tied to mount state
@@ -66,7 +70,7 @@ React state and springs; GSAP wins on timelines, scroll, SVG and plugins (all
 plugins free since 3.13). Do not mix two engines on one property.
 Details per branch: `references/micro-interactions.md`,
 `references/scroll-storytelling.md`, `references/drag-physics.md`,
-`references/page-transitions.md`.
+`references/page-transitions.md`, `references/object-animation.md`.
 
 ## 2. Motion tokens
 
