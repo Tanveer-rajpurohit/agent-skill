@@ -321,12 +321,15 @@ Before calling work complete:
 - Lint, build, type-check, and test commands (`pnpm lint`, `pnpm build`,
   `pnpm test`, `go build ./...`, `go test ./...`, `go vet ./...`, `ruff check .`)
 - Read-only git: `git status`, `git diff`, `git log`, `git show`, `git blame`
+- Committing and pushing finished work, once checks pass and the diff has no
+  secrets or unrelated files
 - Searching the codebase and reading docs on the web
 
 **Ask first:**
 - Installing or upgrading a dependency
 - Deleting files or restructuring directories
-- Committing, pushing, or anything that rewrites git history
+- Rewriting shared git history or discarding work: force push, `reset --hard`,
+  rebasing a pushed branch
 - Database migrations and anything that touches production or shared services
 - Changing system or global config
 - Working on files outside the current project

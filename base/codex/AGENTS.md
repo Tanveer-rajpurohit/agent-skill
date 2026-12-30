@@ -120,11 +120,15 @@ For small fixes, two or three lines are enough.
 
 - Installing or upgrading a dependency (outside the approved list)
 - Deleting files or restructuring folders
-- Commit, push, or anything that rewrites git history
+- Rewriting shared git history or discarding work: force push, `reset --hard`,
+  rebasing a pushed branch
 - Database migrations, and anything that touches production or `.env` files
 
 Never put secrets in code, commits or logs.
 
 ## Git
+
+Committing and pushing are fine without asking, as part of finished work: checks
+pass and the diff has no secrets or unrelated files.
 
 Conventional commits: `type(scope): summary`. The body says what and why.
