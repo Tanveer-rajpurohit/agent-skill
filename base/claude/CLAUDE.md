@@ -49,8 +49,9 @@ start, then give a short update when you begin a major part or change the plan.
    each goal.
 6. **Build goal by goal.** Tick each goal in `SPEC.md` only when its check
    passes. Do not stop at an MVP: the task is done when every goal is ticked.
-7. **Independent review.** Have a fresh subagent that did not write the code
-   compare the diff against `SPEC.md` and report gaps. Fix them.
+7. **One independent review, at the end.** Have a fresh subagent that did not
+   write the code compare the diff against `SPEC.md` and report gaps. Fix them. No
+   reviews between steps: they cost a lot and find little extra.
 8. **Explain** (see "How to explain").
 
 ## Code
@@ -62,10 +63,10 @@ start, then give a short update when you begin a major part or change the plan.
 
 ## Subagents
 
-On long or big tasks, use subagents for: research in parallel, wide codebase
-searches, noisy runs (full test suites, logs), and the independent review in
-step 7. Keep tightly connected work in the main session. Ask subagents for
-short summaries back.
+Use subagents when the work splits into parts that need little shared context:
+parallel research, wide codebase searches, noisy runs (full test suites, logs),
+and the final review in step 7. Do connected work and quick lookups yourself, since
+each subagent starts cold and costs tokens. Ask them for short summaries back.
 
 Do not set a model on subagents: they run on the same model as this session.
 Use a different model only when I name one.
@@ -119,7 +120,7 @@ For small fixes, two or three lines are enough.
 ## Ask before
 
 - Installing or upgrading a dependency (outside the approved list)
-- Deleting files or restructuring folders
+- Deleting files you did not create in this session, or restructuring folders
 - Rewriting shared git history or discarding work: force push, `reset --hard`,
   rebasing a pushed branch
 - Database migrations, and anything that touches production or `.env` files

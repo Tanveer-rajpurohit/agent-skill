@@ -327,7 +327,7 @@ Before calling work complete:
 
 **Ask first:**
 - Installing or upgrading a dependency
-- Deleting files or restructuring directories
+- Deleting files you did not create in this session, or restructuring directories
 - Rewriting shared git history or discarding work: force push, `reset --hard`,
   rebasing a pushed branch
 - Database migrations and anything that touches production or shared services

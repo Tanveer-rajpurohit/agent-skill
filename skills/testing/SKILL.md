@@ -174,7 +174,7 @@ Use testify/mock when:
   - the interface is large and you only care about 1-2 calls
   - you need to assert call order / argument capture
 
-NEVER mock the thing you're trying to test. Mock its dependencies.
+Mock the dependencies, not the thing under test. Otherwise the test only checks the mock.
 Repository → mock the DB connection? No. Run against real Postgres.
 Service    → mock the repository? Yes (hand-written fake). Tests the service logic in isolation.
 Handler    → mock the service? Yes (fake service). Tests HTTP wire format.

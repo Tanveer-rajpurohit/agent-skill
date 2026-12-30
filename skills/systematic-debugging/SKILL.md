@@ -7,21 +7,13 @@ description: Use when encountering any bug, test failure, or unexpected behavior
 
 ## Overview
 
-**Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
+**Core principle:** find the root cause before changing code. A fix for a symptom hides the bug, and it comes back somewhere harder to see.
 
-**Violating the letter of this process is violating the spirit of debugging.**
-
-## The Iron Law
-
-```
-NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
-```
-
-If you haven't completed Phase 1, you cannot propose fixes.
+Scale the effort to the bug. When the error names the exact cause, confirm it and fix it. Use all four phases when the cause is not obvious.
 
 ## When to Use
 
-Use for ANY technical issue:
+Use for any technical issue:
 - Test failures
 - Bugs in production
 - Unexpected behavior
@@ -29,7 +21,7 @@ Use for ANY technical issue:
 - Build failures
 - Integration issues
 
-**Use this ESPECIALLY when:**
+**Most useful when:**
 - Under time pressure (emergencies make guessing tempting)
 - "Just one quick fix" seems obvious
 - You've already tried multiple fixes
@@ -39,15 +31,15 @@ Use for ANY technical issue:
 **Don't skip when:**
 - Issue seems simple (simple bugs have root causes too)
 - You're in a hurry (rushing guarantees rework)
-- Manager wants it fixed NOW (systematic is faster than thrashing)
+- Someone wants it fixed right away (finding the cause is faster than repeated guesses)
 
 ## The Four Phases
 
-You MUST complete each phase before proceeding to the next.
+The order matters: each phase uses what the one before it found.
 
 ### Phase 1: Root Cause Investigation
 
-**BEFORE attempting ANY fix:**
+**Before changing code:**
 
 1. **Read Error Messages Carefully**
    - Don't skip past errors or warnings
@@ -126,8 +118,7 @@ You MUST complete each phase before proceeding to the next.
    - What works that's similar to what's broken?
 
 2. **Compare Against References**
-   - If implementing pattern, read reference implementation COMPLETELY
-   - Don't skim - read every line
+   - If implementing pattern, read the reference implementation in full
    - Understand the pattern fully before applying
 
 3. **Identify Differences**
@@ -150,14 +141,14 @@ You MUST complete each phase before proceeding to the next.
    - Be specific, not vague
 
 2. **Test Minimally**
-   - Make the SMALLEST possible change to test hypothesis
+   - Make the smallest possible change to test hypothesis
    - One variable at a time
    - Don't fix multiple things at once
 
 3. **Verify Before Continuing**
    - Did it work? Yes → Phase 4
-   - Didn't work? Form NEW hypothesis
-   - DON'T add more fixes on top
+   - Didn't work? Form a new hypothesis
+   - Undo the failed change instead of adding more on top
 
 4. **When You Don't Know**
    - Say "I don't understand X"
@@ -173,12 +164,12 @@ You MUST complete each phase before proceeding to the next.
    - Simplest possible reproduction
    - Automated test if possible
    - One-off test script if no framework
-   - MUST have before fixing
+   - Write it before the fix, so you can see it fail for the right reason
    - Use the `testing` skill (TDD loop) for writing proper failing tests
 
 2. **Implement Single Fix**
    - Address the root cause identified
-   - ONE change at a time
+   - One change at a time, so you know which one worked
    - No "while I'm here" improvements
    - No bundled refactoring
 
@@ -189,11 +180,9 @@ You MUST complete each phase before proceeding to the next.
    - Use the `verification-loop` skill before claiming success
 
 4. **If Fix Doesn't Work**
-   - STOP
-   - Count: How many fixes have you tried?
+   - Count how many fixes you have tried
    - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and question the architecture (step 5 below)**
-   - DON'T attempt Fix #4 without architectural discussion
+   - **After 3: question the architecture (step 5 below)** and discuss it before a fourth fix
 
 5. **If 3+ Fixes Failed: Question Architecture**
 
@@ -202,16 +191,16 @@ You MUST complete each phase before proceeding to the next.
    - Fixes require "massive refactoring" to implement
    - Each fix creates new symptoms elsewhere
 
-   **STOP and question fundamentals:**
+   **Question the fundamentals:**
    - Is this pattern fundamentally sound?
    - Are we "sticking with it through sheer inertia"?
    - Should we refactor architecture vs. continue fixing symptoms?
 
    **Discuss with your human partner before attempting more fixes**
 
-   This is NOT a failed hypothesis - this is a wrong architecture.
+   Three failed fixes usually mean the design is wrong, not the last guess.
 
-## Red Flags - STOP and Follow Process
+## Signs you are guessing
 
 If you catch yourself thinking:
 - "Quick fix for now, investigate later"
@@ -226,7 +215,7 @@ If you catch yourself thinking:
 - **"One more fix attempt" (when already tried 2+)**
 - **Each fix reveals new problem in different place**
 
-**ALL of these mean: STOP. Return to Phase 1.**
+Any of these means going back to Phase 1.
 
 **If 3+ fixes failed:** Question the architecture (see Phase 4.5)
 
@@ -239,7 +228,7 @@ If you catch yourself thinking:
 - "Ultra-think this" - Question fundamentals, not just symptoms
 - "We're stuck?" (frustrated) - Your approach isn't working
 
-**When you see these:** STOP. Return to Phase 1.
+When you see these, go back to Phase 1.
 
 ## Common Rationalizations
 

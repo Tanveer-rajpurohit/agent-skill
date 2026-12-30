@@ -5,14 +5,14 @@ description: "Build institutional-grade comparable company analyses with operati
 
 # Comparable Company Analysis
 
-## ⚠️ CRITICAL: Data Source Priority (READ FIRST)
+## Data source priority
 
-**ALWAYS follow this data source hierarchy:**
+Use sources in this order:
 
-1. **FIRST: Check for MCP data sources** - If S&P Kensho MCP, FactSet MCP, or Daloopa MCP are available, use them exclusively for financial and trading information
-2. **DO NOT use web search** if the above MCP data sources are available
-3. **ONLY if MCPs are unavailable:** Then use Bloomberg Terminal, SEC EDGAR filings, or other institutional sources
-4. **NEVER use web search as a primary data source** - it lacks the accuracy, audit trails, and reliability required for institutional-grade analysis
+1. **MCP data sources** - If S&P Kensho MCP, FactSet MCP, or Daloopa MCP are available, use them exclusively for financial and trading information
+2. **No web search** while those MCP sources are available
+3. **If they are unavailable:** use Bloomberg Terminal, SEC EDGAR filings, or other institutional sources
+4. **Web search is not a primary source** - it lacks the accuracy, audit trails, and reliability required for institutional-grade analysis
 
 **Why this matters:** MCP sources provide verified, institutional-grade data with proper citations. Web search results can be outdated, inaccurate, or unreliable for financial analysis.
 
@@ -35,7 +35,7 @@ An example comparable company analysis is provided in `examples/comps_example.xl
 - Copying layout without considering context
 - Applying the same visual style regardless of audience
 
-**ALWAYS ask yourself first:**
+**Settle these first:**
 1. **"Do you have a preferred format or should I adapt the template style?"**
 2. **"Who is the audience?"** (Investment committee, board presentation, quick reference, detailed memo)
 3. **"What's the key question?"** (Valuation, growth analysis, competitive positioning, efficiency)
@@ -58,7 +58,7 @@ Start with headers that force strategic thinking about what matters, input clean
 
 ---
 
-## ⚠️ CRITICAL: Formulas Over Hardcodes + Step-by-Step Verification
+## Formulas over hardcodes, checked section by section
 
 **Environment — Office JS vs Python:**
 - **If running inside Excel (Office Add-in / Office JS):** Use Office JS directly (`Excel.run(async (context) => {...})`). Write formulas via `range.formulas = [["=E7/C7"]]`, not `range.values`. No separate recalc step — Excel handles it natively. Use `range.format.*` for colors/fonts.
@@ -75,7 +75,7 @@ Start with headers that force strategic thinking about what matters, input clean
   ```
 
 **Formulas, not hardcodes:**
-- Every derived value (margin, multiple, statistic) MUST be an Excel formula referencing input cells — never a pre-computed number pasted in
+- Every derived value (margin, multiple, statistic) is an Excel formula referencing input cells — never a pre-computed number pasted in
 - When using Python/openpyxl to build the sheet: write `cell.value = "=E7/C7"` (formula string), NOT `cell.value = 0.687` (computed result)
 - The only hardcoded values should be raw input data (revenue, EBITDA, share price, etc.) — and every one of those gets a cell comment with its source
 - Why: the model must update automatically when an input changes. A hardcoded margin is a silent bug waiting to happen.
@@ -102,7 +102,7 @@ Row 3: As of [Period] | All figures in [USD Millions/Billions] except per-share 
 
 ### Visual Convention Standards (OPTIONAL - User preferences and uploaded templates always override)
 
-**IMPORTANT: These are suggested defaults only. Always prioritize:**
+These are suggested defaults only. In order of priority:
 1. User's explicit formatting preferences
 2. Formatting from any uploaded template files
 3. Company/team style guides
@@ -182,7 +182,7 @@ Rule of 40: =[Growth %]+[FCF Margin %]
 
 ### Statistics Block (After company data)
 
-**CRITICAL: Add statistics formulas for all comparable metrics (ratios, margins, growth rates, multiples).**
+**Add statistics formulas for all comparable metrics (ratios, margins, growth rates, multiples).**
 
 ```
 [Leave one blank row for visual separation]
@@ -241,7 +241,7 @@ PEG Ratio: =[P/E]/[Growth Rate %]
 ```
 
 ### Cross-Reference Rule
-**CRITICAL:** Valuation multiples MUST reference the operating metrics section. Never input the same raw data twice. If revenue is in C7, then EV/Revenue formula should reference C7.
+Valuation multiples reference the operating metrics section, so each raw number is entered once and cannot drift apart. If revenue is in C7, then EV/Revenue formula should reference C7.
 
 ### Statistics Block
 Same structure as operating section: Max, 75th, Median, 25th, Min for every metric. Add one blank row for visual separation between company data and statistics. Do NOT add a "VALUATION STATISTICS" header row.
